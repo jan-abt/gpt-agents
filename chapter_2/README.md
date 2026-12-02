@@ -27,10 +27,14 @@ Start LM Studio (see the [study guide](../README.md)). Each script runs inside `
 ```
 1. **`connecting.py`**: the smallest possible request, a system message plus
    one question ("What is the capital of France?").
-2. **`message_history.py`**: the history is resent: earlier question, earlier
-   answer ("Paris"), and a new question ("an interesting fact of Paris") that
-   only makes sense with that history. It prints the full JSON response:
-   look at `usage` (tokens) and `finish_reason`.
+2. **`message_history.py`**: the `messages` list in the code is a hand-written
+   earlier exchange (question, answer "Paris") plus a new question ("an
+   interesting fact of Paris") that only makes sense with that history; all
+   of it is sent in one request. The printout is the **response** only, so the
+   earlier question doesn't appear in it. The sign that the history was sent
+   is `usage.prompt_tokens`, which counts every message sent. To see the
+   request too, add `print("SENT:", json.dumps(messages, indent=4))` before
+   `ask_chatgpt(messages)`.
 3. **`json_output.py`**: `response_format` with a JSON schema forces the
    reply into a fixed structure (`city`, `interesting_fact`) that code can
    read. Used again in chapters 9 and 11.
@@ -43,6 +47,9 @@ Start LM Studio (see the [study guide](../README.md)). Each script runs inside `
      explicit rule "limit all future replies to a single sentence". In our
      tests, examples without that rule gave long replies.
 5. `lmstudio_server.py`: LM Studio's own minimal example ("answer in rhymes").
+   Its original `model="local-model"` only worked with a single model loaded;
+   with several, LM Studio answers `400 Invalid model identifier`. It now reads
+   `OPENAI_MODEL` from `.env` like the other scripts.
 
 ## What we found with small local models
 - Explicit rules beat implied ones; small models weigh the end of the user
