@@ -49,8 +49,8 @@ your machine:** read it before pressing Enter.
 5. **`05_data_scout.py`** (our addition: chapter 3's exercise 2, p. 65): the book's
    Data Scout GPT, which needs ChatGPT's code interpreter, rebuilt with this
    chapter's loop. An assistant with the book's Data Scout instructions
-   (`chapter_03/data_scout_v1.txt`, a Nate Silver persona) analyses
-   `chapter_03/netflix_titles.csv` (8,807 titles) one step at a time, writing
+   (`shared/data/data_scout_v1.txt`, a Nate Silver persona) analyses
+   `shared/data/netflix_titles.csv` (8,807 titles) one step at a time, writing
    pandas code that you run with Enter. TODO 38 adapts the instructions (an
    absolute data path, because the code runs inside `working/`; charts saved
    as PNG files), 39 builds the two agents, 40 asks the question.

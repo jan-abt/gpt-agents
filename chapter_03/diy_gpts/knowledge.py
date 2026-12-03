@@ -10,8 +10,10 @@ context window (Calculus Made Easy is about 80,000 tokens, Llama's window is
     split_into_chunks()  ->  search()  ->  add_knowledge()
          TODO 4               TODO 5          TODO 6
 
-A GPT gets knowledge when a PDF with the same name sits next to its
-instruction file:  calculus_made_easy_v1.txt  ->  calculus_made_easy.pdf
+A GPT gets knowledge when a PDF, or a folder of .txt files, with the same name
+sits next to its instruction file (in shared/data/):
+    calculus_made_easy_v1.txt   ->  calculus_made_easy.pdf
+    classic_robot_reads_v1.txt  ->  classic_robot_reads/  (25 Gutenberg books)
 
 Chapter 8 upgrade: search() matches WORDS, so it misses passages that say the
 same thing differently. semantic_search() matches MEANING with embeddings
@@ -41,9 +43,14 @@ would you your yours
 
 
 def knowledge_file_for(instructions_path: Path) -> Path | None:
-    """The PDF that belongs to a GPT's instruction file, or None if it has none."""
-    pdf = instructions_path.with_name(instructions_path.stem.removesuffix("_v1") + ".pdf")
-    return pdf if pdf.exists() else None
+    """The knowledge that belongs to a GPT's instruction file: a PDF, or a folder
+    of .txt files, with the same name. None if it has neither."""
+    name = instructions_path.stem.removesuffix("_v1")
+    pdf = instructions_path.with_name(name + ".pdf")
+    folder = instructions_path.with_name(name)
+    if pdf.exists():
+        return pdf
+    return folder if folder.is_dir() else None
 
 
 def load_text(pdf_path: Path) -> str:
@@ -57,9 +64,61 @@ def load_text(pdf_path: Path) -> str:
     return cache.read_text(encoding="utf-8")
 
 
+def gutenberg_body(text: str) -> str:
+    """A Project Gutenberg text without its licence header and footer: only what
+    lies between the "*** START OF ..." and "*** END OF ..." lines."""
+    start = re.search(r"^\*\*\* ?START OF.*$", text, flags=re.M)
+    end = re.search(r"^\*\*\* ?END OF.*$", text, flags=re.M)
+    return text[start.end() if start else 0 : end.start() if end else len(text)]
+
+
+def load_chunks(source: Path) -> list[str]:
+    """The knowledge as chunks (see split_into_chunks below).
+
+    A PDF: its text in chunks. A folder: each .txt book in chunks of its own, every
+    chunk starting with the book's title and author. That way a chunk never mixes
+    two books, and the model can tell which book an excerpt comes from (and say so).
+    The author matters: without it, Classic Robot Reads (an Isaac Asimov persona)
+    called R.U.R. "by Isaac Asimov"."""
+    if source.is_file():
+        return split_into_chunks(load_text(source))
+    chunks = []
+    for book in sorted(source.glob("*.txt")):
+        text = book.read_text(encoding="utf-8-sig")
+        author = re.search(r"^Author: *(.+?) *$", text, flags=re.M)
+        label = f'From "{book.stem}"' + (f" by {author.group(1)}" if author else "")
+        chunks += [f"{label}: {chunk}" for chunk in split_into_chunks(gutenberg_body(text))]
+    return chunks
+
+
 def words_of(text: str) -> list[str]:
     """Lowercase words without punctuation: "What's dx?" -> ["what", "s", "dx"]"""
     return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def chunks_of_named_book(chunks: list[str], question: str) -> list[str]:
+    """If the question names one of the books (all of a title's important words
+    appear in it), only that book's chunks; otherwise all of them.
+
+    Without this, keyword search for "What does the robot do in A Bad Day for
+    Sales?" returned R.U.R., where "robot" appears in nearly every line, instead
+    of the story the question names. Which book is meant, code can decide.
+    If several titles match ("robot" also matches the story "My robot"), the one
+    with the most matching words wins; a tie means no filter."""
+    asked = set(words_of(question))
+    titles = {m.group(1) for c in chunks if (m := re.match(r'From "([^"]+)"', c))}
+    matches = {}
+    for title in titles:
+        title_words = {w for w in words_of(title) if w not in STOPWORDS}
+        if title_words and title_words <= asked:
+            matches[title] = len(title_words)
+    if not matches:
+        return chunks
+    best = max(matches.values())
+    winners = [t for t, n in matches.items() if n == best]
+    if len(winners) > 1:
+        return chunks
+    return [c for c in chunks if c.startswith(f'From "{winners[0]}"')]
 
 
 # ---------------------------------------------------------------------------
@@ -121,7 +180,7 @@ def search(chunks: list[str], question: str, k: int = 3) -> list[str]:
 # ---------------------------------------------------------------------------
 def add_knowledge(system_prompt: str, chunks: list[str]) -> str:
     documents = "\n\n".join(f"<document>\n{chunk}\n</document>" for chunk in chunks)
-    note = ("Answer using the following excerpts from the book. "
+    note = ("Answer using the following excerpts from your knowledge files. "
             "If they don't cover the question, say so before answering from your own knowledge.")
     return f"{system_prompt}\n\n{note}\n\n{documents}"
 

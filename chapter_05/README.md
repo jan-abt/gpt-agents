@@ -64,7 +64,7 @@ result back.
 5. **DIY GPTs stage 3** (the chapter 3 custom action, done with this chapter's
    loop). Start the task API, then the app, and pick **Task Organizer**:
    ```bash
-   (cd chapter_03 && uvicorn daily_tasks_api:app --port 8100)
+   (cd shared && uvicorn daily_tasks_api:app --port 8100)
    ```
    Read `diy_gpts/actions.py` TODOs 7–9; the **Actions** panel shows each call
    and its result. Compare <http://localhost:8100/docs>, the OpenAPI spec

@@ -45,7 +45,7 @@ load_dotenv(HERE / ".env")
 client = OpenAI()
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 OUTPUT_DIR = HERE / "output"                                       # gitignored
-BOOK = HERE.parent / "chapter_03" / "calculus_made_easy.pdf"
+BOOK = HERE.parent / "shared" / "data" / "calculus_made_easy.pdf"
 
 DEFAULT_GOAL = ("Find what the book Calculus Made Easy says about the meaning of the letter d "
                 "in dx, and what it says about integration as summing up. Summarize each in two "

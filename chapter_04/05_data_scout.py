@@ -10,8 +10,8 @@ the code interpreter. Here that is AutoGen's loop from 01_autogen_start.py:
          as step_01.py, step_02.py, ... you can open; deleted when the script ends)
       -> the output goes back to Data Scout, which explains it or fixes the code
 
-It uses the book's own Data Scout instructions (chapter_03/data_scout_v1.txt) and
-the book's data (chapter_03/netflix_titles.csv, 8,807 Netflix titles).
+It uses the book's own Data Scout instructions (shared/data/data_scout_v1.txt) and
+the book's data (shared/data/netflix_titles.csv, 8,807 Netflix titles).
 
 THIS RUNS CODE THE LLM WRITES, ON YOUR MACHINE: read it before pressing Enter.
 At the prompt: Enter runs the code, text is sent as feedback, `exit` stops.
@@ -33,8 +33,8 @@ from autogen.coding import CodeBlock, LocalCommandLineCodeExecutor, MarkdownCode
 
 HERE = Path(__file__).resolve().parent
 WORK_DIR = HERE / "working"
-DATA = (HERE.parent / "chapter_03" / "netflix_titles.csv").resolve()
-INSTRUCTIONS = HERE.parent / "chapter_03" / "data_scout_v1.txt"
+DATA = (HERE.parent / "shared" / "data" / "netflix_titles.csv").resolve()
+INSTRUCTIONS = HERE.parent / "shared" / "data" / "data_scout_v1.txt"
 
 # Charts are saved as image files, never shown in a window: "Agg" is matplotlib's
 # no-window mode. The generated code runs as a child process, which inherits this.

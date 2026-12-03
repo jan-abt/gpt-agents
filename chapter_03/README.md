@@ -17,9 +17,10 @@ the app in detail; this page is the walkthrough.
 | 3.4 Knowledge (p. 56–62) | uploaded files, searched per question | stage 2, `knowledge.py` (chapter 8 adds embeddings) |
 | 3.5 Publishing (p. 62) | the GPT Store | our GitHub fork |
 
-The instruction files are in this folder: `culinary_companion_v1.txt`,
-`calculus_made_easy_v1.txt`, `task_organizer_v1.txt`, … Any `*_v1.txt` shows up
-in the app.
+The instruction files are in `shared/data/` (several chapters use them):
+`culinary_companion_v1.txt`, `calculus_made_easy_v1.txt`,
+`task_organizer_v1.txt`, … Any `*_v1.txt` there shows up in the app. The
+book's task API from section 3.3 is `shared/daily_tasks_api.py`.
 
 ## Walkthrough (stage 1: instructions + chat)
 

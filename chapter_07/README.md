@@ -38,7 +38,7 @@ UI, agent profiles, actions, later knowledge and memory); the book's is
 
    | Nexus | DIY GPTs (`chapter_03/diy_gpts`) |
    |---|---|
-   | profile / persona | `chapter_03/*_v1.txt` instruction files |
+   | profile / persona | `shared/data/*_v1.txt` instruction files |
    | agent engine | the chat loop in `01_app.py` |
    | actions | `actions.py` (stage 3) |
    | knowledge, memory | `knowledge.py`, `memory.py` (stages 2, 4) |

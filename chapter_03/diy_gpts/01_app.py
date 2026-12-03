@@ -5,8 +5,8 @@ ChatGPT Plus.
 Stage 1, instructions + chat: pick one of the book's instruction files, and it
 becomes the system message for a chat with whatever LLM .env points at
 (LM Studio, Gemini or OpenAI).
-Stage 2, knowledge: a GPT with a PDF of the same name answers from the most
-relevant excerpts of that PDF (see knowledge.py).
+Stage 2, knowledge: a GPT with a PDF (or a folder of books) of the same name answers from the most
+relevant excerpts of it (see knowledge.py).
 Stage 3, actions: the Task Organizer can call a web API through function
 calling (see actions.py).
 Stage 4, memory: facts about you are extracted from each exchange, stored,
@@ -27,7 +27,7 @@ import knowledge
 import memory
 
 HERE = Path(__file__).resolve().parent
-INSTRUCTIONS_DIR = HERE.parent                  # chapter_03: the book's GPT instruction files
+INSTRUCTIONS_DIR = HERE.parent.parent / "shared" / "data"   # the book's GPT instruction files
 
 load_dotenv(HERE / ".env")                       # diy_gpts/.env, same format as chapter_02/.env
 client = OpenAI()
@@ -61,13 +61,13 @@ names = {f.stem.removesuffix("_v1").replace("_", " ").title(): f for f in gpt_fi
 with st.sidebar:
     st.header("DIY GPTs")
     choice = st.selectbox("Assistant", list(names))
-    knowledge_pdf = knowledge.knowledge_file_for(names[choice])
+    knowledge_source = knowledge.knowledge_file_for(names[choice])
     use_knowledge = st.toggle(
         "Use knowledge",
-        value=knowledge_pdf is not None,
-        disabled=knowledge_pdf is None,
-        help=f"Answer from excerpts of {knowledge_pdf.name}" if knowledge_pdf
-             else "This GPT has no knowledge file (a PDF with the same name).",
+        value=knowledge_source is not None,
+        disabled=knowledge_source is None,
+        help=f"Answer from excerpts of {knowledge_source.name}" if knowledge_source
+             else "This GPT has no knowledge (a PDF or folder with the same name).",
     )
     # Chapter 8: how to find the excerpts - by matching words, or by meaning.
     search_method = st.radio(
@@ -89,7 +89,7 @@ with st.sidebar:
             st.caption(f"Task API: ✅ {actions.TASKS_API}")
         else:
             st.caption("Task API: ❌ not running - start it with "
-                       "`cd chapter_03 && ../.venv/bin/uvicorn daily_tasks_api:app --port 8100`")
+                       "`cd shared && ../.venv/bin/uvicorn daily_tasks_api:app --port 8100`")
     # Stage 4: long-term memory, shared by all GPTs.
     use_memory = st.toggle("Use memory", value=True,
                            help="Remember facts about you across chats and GPTs (memory.py)")
@@ -132,18 +132,22 @@ if user_text := st.chat_input("Ask your assistant..."):
         # Knowledge: look up the excerpts that match this question and add them
         # to the system message for this turn only (they aren't kept in history).
         turn_prompt = system_prompt
-        if use_knowledge and knowledge_pdf:
-            chunks = knowledge.split_into_chunks(knowledge.load_text(knowledge_pdf))
+        if use_knowledge and knowledge_source:
+            chunks = knowledge.load_chunks(knowledge_source)   # a PDF, or a folder of books
             if search_method == "Embeddings":
-                # The first time, every chunk is embedded (about a minute); after
+                # The first time, every chunk is embedded (about a minute for the
+                # Calculus book, several for the 25 robot books); after
                 # that the vectors come from the cache in .cache/.
-                with st.spinner("Embedding the book (first time only)..."):
-                    vectors = knowledge.load_vectors(client, knowledge_pdf, chunks)
-                found = knowledge.semantic_search(client, chunks, vectors, user_text)
+                with st.spinner(f"Embedding {len(chunks)} excerpts of {knowledge_source.name} (first time only)..."):
+                    vectors = knowledge.load_vectors(client, knowledge_source, chunks)
+                # A question that names a book searches only that book (and its vectors).
+                keep = set(knowledge.chunks_of_named_book(chunks, user_text))
+                rows = [i for i, c in enumerate(chunks) if c in keep]
+                found = knowledge.semantic_search(client, [chunks[i] for i in rows], vectors[rows], user_text)
             else:
-                found = knowledge.search(chunks, user_text)
+                found = knowledge.search(knowledge.chunks_of_named_book(chunks, user_text), user_text)
             turn_prompt = knowledge.add_knowledge(system_prompt, found)
-            with st.expander(f"Knowledge: {len(found)} excerpts from {knowledge_pdf.name} "
+            with st.expander(f"Knowledge: {len(found)} excerpts from {knowledge_source.name} "
                              f"({search_method.lower()})"):
                 for i, chunk in enumerate(found, 1):
                     st.caption(f"Excerpt {i}")

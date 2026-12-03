@@ -16,7 +16,7 @@ one of these. Where to find each in this repo:
 
 | Component | What it does | Where we built it |
 |---|---|---|
-| Profile / persona | who the agent is and how it behaves | ch 2 personas; ch 3 instruction files (`chapter_03/*_v1.txt`) |
+| Profile / persona | who the agent is and how it behaves | ch 2 personas; ch 3 instruction files (`shared/data/*_v1.txt`) |
 | Actions / tools | what it can *do* | ch 5 function calling; DIY GPTs stage 3 (`actions.py`) |
 | Knowledge | reference material it can look up | DIY GPTs stage 2 (`knowledge.py`); ch 8 embeddings |
 | Memory | what it learns and keeps while working | DIY GPTs stage 4 (`memory.py`) |

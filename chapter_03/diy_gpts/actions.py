@@ -11,9 +11,9 @@ it. Here we do the same with chapter 5's function calling:
     4. the results go back to the LLM as "tool" messages           TODO 9
     5. the LLM answers the user, using those results
 
-The web API is the book's chapter_03/daily_tasks_api.py (FastAPI). Start it
+The web API is the book's shared/daily_tasks_api.py (FastAPI). Start it
 before chatting, from the repo root:
-    cd chapter_03 && ../.venv/bin/uvicorn daily_tasks_api:app --port 8100
+    cd shared && ../.venv/bin/uvicorn daily_tasks_api:app --port 8100
 Its interactive docs are at http://localhost:8100/docs
 """
 import json
