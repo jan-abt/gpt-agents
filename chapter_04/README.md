@@ -46,6 +46,55 @@ your machine:** read it before pressing Enter.
    manager picks speakers. (Set to `human_input_mode="ALWAYS"` here; the book
    uses `"NEVER"`, which runs code unasked for up to 20 rounds.)
 
+## How the agents are wired (scripts 2 and 3)
+
+`initiate_chat(recipient=engineer, ...)` pairs the user proxy with the
+Engineer; every reply goes back to whoever sent the message.
+`user_proxy.register_nested_chats([...], trigger=engineer)` gives the **user
+proxy** a side conversation with the critic:
+```
+Engineer  ◀── main chat ──▶  user proxy  ◀── nested chat ──▶  critic ("Reviewer")
+```
+The Engineer never talks to the critic; it receives the user proxy's reply,
+which is the critic's last message (`"summary_method": "last_msg"`).
+
+**When the nested chat runs.** An agent tries its reply options in a fixed
+order and uses the first that produces a reply. For the user proxy:
+1. ask the human (`human_input_mode="ALWAYS"`): typed text is the reply;
+   **Enter gives no reply**, so the next option gets its turn
+2. the nested chat (inserted at `position=2` by default), only if `trigger`
+   matches the sender
+3. … run code (not reached once the nested chat has replied)
+
+**Your options when wiring nested chats:**
+
+| Setting | Effect |
+|---|---|
+| `trigger=engineer` | messages from that agent (the book's choice) |
+| `trigger="Engineer"` / `AssistantAgent` / `[a, b]` | by name / any agent of that class / any in the list |
+| `trigger=lambda sender: ...` | your own condition, e.g. only when the message contains code (see below) |
+| `position=0` | the nested chat runs **before** asking the human: an automatic review |
+| more dicts in the list | chats run one after another; each gets the previous summaries as context, the last one's result is the reply |
+| another `register_nested_chats` call | a different side conversation for a different trigger |
+
+A trigger function receives only the sender; it can read the sender's last
+message:
+```python
+has_code = lambda sender: "```" in (sender.last_message(user_proxy) or {}).get("content", "")
+user_proxy.register_nested_chats([{"recipient": critic, ...}], trigger=has_code)
+```
+A second reviewer, run after the first:
+```python
+user_proxy.register_nested_chats(
+    [
+        {"recipient": critic,   "message": review_code, "summary_method": "last_msg", "max_turns": 1},
+        {"recipient": security, "message": review_code, "summary_method": "last_msg", "max_turns": 1},
+    ],
+    trigger=engineer,
+)
+```
+The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
+
 ## What works where
 
 | Section | Status here |

@@ -46,6 +46,26 @@ def review_code(recipient, messages, sender, config):
             """
 
 
+# Nested chat: a side conversation the USER PROXY holds with the critic before it
+# answers the Engineer. The Engineer never talks to the critic; it only receives the
+# user proxy's reply, which is the critic's last message ("summary_method": "last_msg").
+#
+# When it runs: an agent tries its reply options in order and uses the first one
+# that produces a reply. For the user proxy:
+#   1. ask the human (human_input_mode="ALWAYS"): typed text is the reply;
+#      pressing Enter gives no reply, so the next option gets its turn
+#   2. this nested chat (register_nested_chats inserts it at position=2 by default),
+#      only if `trigger` matches the sender
+#   3. ... run code ... (never reached here once the nested chat has replied)
+#
+# Options:
+#   trigger=   engineer (an agent), "Engineer" (a name), AssistantAgent (a class),
+#              [a, b] (a list), or a function of the sender, for example only
+#              when the message contains code:
+#                lambda sender: "```" in (sender.last_message(user_proxy) or {}).get("content", "")
+#   position=0 runs the nested chat before asking the human (automatic review)
+#   more dicts in the list run one after another; the last one's result is the reply
+#   call register_nested_chats again with another trigger for other senders
 user_proxy.register_nested_chats(
     [
         {
