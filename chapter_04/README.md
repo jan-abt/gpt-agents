@@ -75,6 +75,19 @@ your machine:** read it before pressing Enter.
    and the real code in the same reply never ran. After a failed step, up to
    3 of Data Scout's fixes run without asking (`AUTO-RETRY 1 of 3`); then
    you're asked again, to give a hint (e.g. which pandas call to use) or stop.
+6. **`describe_image.py`**: in the book, an AutoGen Studio "skill" (4.1): a
+   plain function agents can call as a tool. It sends `animals.png` to a
+   vision model; the new idea is a user message whose `content` is a **list
+   of parts**, text plus the image as base64 in a `data:` URL. Our local
+   models can't see images, so it runs on **Gemini's free tier** (about 20
+   requests a day; the script says so, and which model it uses, when it
+   starts). Needs `chapter_04/.env` with the Gemini block from
+   `chapter_2/.env.example`. The image goes to Google's servers.
+   ```bash
+   (cd chapter_04 && python describe_image.py)
+   ```
+   Gemini's answer for `animals.png` matched the picture: three cats, a dog,
+   four rats or mice, a living room (it skipped the basket of nuts).
 
 ## How the agents are wired (scripts 2 and 3)
 
@@ -131,7 +144,7 @@ The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
 |---|---|
 | 4.2–4.3 AutoGen | ✅ with **AG2 0.14** (below) |
 | 4.1 AutoGen Studio | ❌ doesn't install on Python 3.14; today's version no longer matches the book's UI |
-| `describe_image.py` | needs a vision model and an OpenAI key |
+| `describe_image.py` | ✅ on Gemini's free tier (step 6); our local models can't see images |
 
 ## Setup notes
 - `pip install pyautogen` now installs Microsoft's rewritten AutoGen with a
