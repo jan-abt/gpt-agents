@@ -54,7 +54,7 @@ your machine:** read it before pressing Enter.
    Data Scout GPT, which needs ChatGPT's code interpreter, rebuilt with this
    chapter's loop. An assistant with the book's Data Scout instructions
    (`chapter_03/data_scout_v1.txt`, a Nate Silver persona) analyses
-   `chapter_03/netflix_titles.csv` (8,809 titles) one step at a time, writing
+   `chapter_03/netflix_titles.csv` (8,807 titles) one step at a time, writing
    pandas code that you run with Enter. TODO 38 adapts the instructions (an
    absolute data path, because the code runs inside `working/`; charts saved
    as PNG files), 39 builds the two agents, 40 asks the question.
@@ -62,7 +62,23 @@ your machine:** read it before pressing Enter.
    (cd chapter_04 && python data_scout.py)
    ```
    Try follow-ups at the prompt: "Is the share of TV shows growing over the
-   years? Test it." Charts land in `chapter_04/working/`.
+   years? Test it." Charts land in `chapter_04/working/` (the question asks
+   for `titles_added_per_year.png`). Unlike the other scripts, this one keeps
+   each code block it runs there as `step_01.py`, `step_02.py`, … while the
+   chat is running (AG2's `LocalCommandLineCodeExecutor`) and deletes them
+   when the script ends; charts stay. Each block runs as a separate program,
+   so nothing carries over between steps (ChatGPT's code interpreter keeps
+   variables; this doesn't). Asked to reload the data in every block, Qwen
+   still used `df` without loading it, so the script adds `pd`, `plt` and
+   `df = pd.read_csv(...)` to the top of each step itself: what must happen
+   every time is more reliable done by code. All code blocks of one reply
+   run together as one step (AG2 would run them as separate programs, so a
+   second block couldn't use the first one's variables). It also runs only blocks marked
+   ` ```python `: AG2 normally runs every ` ``` ` block, so when Data Scout
+   quoted earlier output in plain blocks, those failed ("unknown language")
+   and the real code in the same reply never ran. After a failed step, up to
+   3 of Data Scout's fixes run without asking (`AUTO-RETRY 1 of 3`); then
+   you're asked again, to give a hint (e.g. which pandas call to use) or stop.
 
 ## How the agents are wired (scripts 2 and 3)
 
@@ -135,4 +151,8 @@ The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
   `pip install pygame-ce`.
 - `data_scout.py`'s charts need `pip install matplotlib seaborn` (about 20 MB).
 - Run from this folder (IntelliJ: working directory `chapter_04`), because
-  `OAI_CONFIG_LIST` is looked up there. Generated code goes to `working/`.
+  `OAI_CONFIG_LIST` is looked up there. Generated code runs inside `working/`:
+  AG2 saves each block as a temporary `tmp_code_….py`, runs it, and deletes it
+  again, so only files the code itself creates (such as charts) stay there.
+  The code itself remains visible in the terminal conversation. (`data_scout.py`
+  keeps the files until it ends; see step 5.)
