@@ -30,7 +30,7 @@ def ask_llm(user_message):
                         "properties": {
                             "topic": {
                                 "type": "string",
-                                "description": "The topic, a user wants a recommnedation for.",
+                                "description": "The topic, a user wants a recommendation for.",
                             },
                             "rating": {
                                 "type": "string",

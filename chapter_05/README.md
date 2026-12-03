@@ -29,8 +29,10 @@ result back.
 (cd chapter_05 && python first_function.py)
 ```
 1. **`first_function.py`**: one tool, two questions. The output is the *request*
-   only (`Function(arguments=..., name='recommend')`). Note the invented
-   `"rating": "good"` the user never asked for.
+   only (`Function(arguments=..., name='recommend')`). The second question
+   asks for a *good* movie, so its `"rating": "good"` is right; the optional
+   `rating` stays out when nothing asks for it. Mostly: asked for "a time
+   travel movie" 10 times, Qwen added a rating once (see step 5).
 2. **`parallel_functions.py`**: the full loop: request → run `recommend()` →
    `tool` message → answer. Three items in one question needs three calls in
    one reply. Change the question to one item to see it with a weaker model.
@@ -48,6 +50,24 @@ result back.
    Read `diy_gpts/actions.py` TODOs 7–9; the **Actions** panel shows each call
    and its result. Compare <http://localhost:8100/docs>, the OpenAPI spec
    ChatGPT would read.
+5. **`first_function_validated.py`** (our addition): checking a call's arguments
+   *before* it runs, like chapter 4's critic but for actions. TODO 41 a code
+   check, 42 an LLM checker with its own role, 43 a loop that asks the model
+   again with the checker's reason (at most 3 tries, then ask the user).
+   ```bash
+   (cd chapter_05 && python first_function_validated.py)
+   ```
+   It tests the checks on 10 arguments with known answers (some made up
+   wrong), then runs the loop. With Qwen as the checker:
+   - Only a general rule ("a synonym counts"): it rejected "great" → `good`
+     (7/8 right), so a retry loop gave up on a correct call.
+   - Synonyms listed: it then accepted `good` for "recommend me a time travel
+     movie", even with an example saying not to (9/10).
+   - Final split, 10/10: **code** decides what it can for certain (allowed
+     values, unknown arguments, a rating only if the question has a quality
+     word at all); the **LLM** judges what needs understanding (does "worst"
+     fit `good`? is the topic right?).
+   Fed back the reason, the model fixed a wrong call on the next try.
 
 ## What we found
 | Model | Single call | Parallel (3 in one reply) |

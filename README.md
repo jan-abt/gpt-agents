@@ -24,7 +24,7 @@ page numbers, a hands-on walkthrough, and what we found with local models.
 | 10 | Reasoning | five techniques on problems with known answers | [chapter_10](chapter_10/README.md) |
 | 11 | Planning and feedback | a planner that replans from errors | [chapter_11](chapter_11/README.md) |
 
-The exercises are numbered **TODO 1–40** across the repo, each with its task
+The exercises are numbered **TODO 1–43** across the repo, each with its task
 description above the solution. In IntelliJ: **View → Tool Windows → TODO**
 (`Alt+6`).
 
