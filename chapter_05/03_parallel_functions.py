@@ -21,7 +21,7 @@ def recommend(topic, rating="good"):
                            "rating": rating})
     elif "gift" in topic.lower():
         return json.dumps({"topic": "gift",
-                           "recommendation": "A glorius new...",
+                           "recommendation": "A glorious new...",
                            "rating": rating})
     else:
         return json.dumps({"topic": topic,
@@ -46,7 +46,7 @@ def run_conversation():
                     "properties": {
                         "topic": {
                             "type": "string",
-                            "description": "The topic, a user wants a recommnedation for.",
+                            "description": "The topic, a user wants a recommendation for.",
                             },
                             "rating": {
                                 "type": "string",
