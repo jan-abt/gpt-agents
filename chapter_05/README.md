@@ -73,12 +73,18 @@ result back.
 ## What we found
 | Model | Single call | Parallel (3 in one reply) |
 |---|---|---|
-| llama-3.2-3b-instruct | works, but sent `false` as the string `"false"` and picked wrong filters | format error |
-| qwen2.5-7b-instruct | 3/3, real booleans, right filters | 2/3 |
+| llama-3.2-3b-instruct | works, but sent `false` as the string `"false"` and picked wrong filters | only the first: one request (time travel) in 3/3 runs, plus an unasked `"rating": "good"`; an earlier test gave a format error |
+| qwen2.5-7b-instruct | 3/3, real booleans, right filters | 2/3 in the first test, 3/3 in a later one |
 | qwen2.5-coder-7b (deleted) | 0/3: wrote calls as plain text | 0/3 |
 
 With an empty result (the `"false"` bug), the model **invented tasks** that
 looked plausible. Validate tool arguments; don't trust them blindly.
+
+A model that asks for one call at a time needs a loop: call it again, with
+`tools`, after each result, until it stops asking (with a limit on rounds).
+`03_parallel_functions.py` makes only two calls and the second has no `tools`,
+so with Llama its answer would have real data for time travel only, and
+nothing shows that recipes and gifts weren't looked up.
 
 ## Setup notes
 `chapter_05/.env` (gitignored) sets the model; use `qwen2.5-7b-instruct` for
