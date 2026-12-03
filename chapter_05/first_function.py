@@ -11,10 +11,11 @@ if not api_key:
 client = OpenAI(api_key=api_key)
 
 
-# Example function to query ChatGPT
-def ask_chatgpt(user_message):    
+# Sends the request to the LLM set in .env: OPENAI_MODEL on the server at OPENAI_BASE_URL
+# (LM Studio here; the openai package reads OPENAI_BASE_URL by itself).
+def ask_llm(user_message):    
     response = client.chat.completions.create(
-        model=os.getenv("OPENAI_MODEL", "gpt-4-1106-preview"),  # gpt-4 turbo or a model of your preference
+        model=os.getenv("OPENAI_MODEL", "gpt-4-1106-preview"),  # the book's default if .env sets no model
         messages=[{"role": "system", "content": "You are a helpful assistant."},
                   {"role": "user", "content": user_message}],
         temperature=0.7,
@@ -48,9 +49,9 @@ def ask_chatgpt(user_message):
 
 # Example usage
 user = "Can you please recommend me a time travel movie?"
-response = ask_chatgpt(user)
+response = ask_llm(user)
 print(response)
 
 user = "Can you please recommend me a good time travel movie?"
-response = ask_chatgpt(user)
+response = ask_llm(user)
 print(response)

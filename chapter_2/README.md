@@ -34,7 +34,7 @@ Start LM Studio (see the [study guide](../README.md)). Each script runs inside `
    earlier question doesn't appear in it. The sign that the history was sent
    is `usage.prompt_tokens`, which counts every message sent. To see the
    request too, add `print("SENT:", json.dumps(messages, indent=4))` before
-   `ask_chatgpt(messages)`.
+   `ask_llm(messages)`.
 3. **`json_output.py`**: `response_format` with a JSON schema forces the
    reply into a fixed structure (`city`, `interesting_fact`) that code can
    read. Used again in chapters 9 and 11.

@@ -7,8 +7,9 @@ load_dotenv()  # loading and setting the api key can be done in one step
 client = OpenAI()
 
 
-# Example function to query ChatGPT
-def ask_chatgpt(messages):
+# Sends the request to the LLM set in .env: OPENAI_MODEL on the server at OPENAI_BASE_URL
+# (LM Studio here; the openai package reads OPENAI_BASE_URL by itself).
+def ask_llm(messages):
     response = client.chat.completions.create(
         model=os.getenv("OPENAI_MODEL", "gpt-4-1106-preview"),
         messages=messages,
@@ -53,5 +54,5 @@ messages = [
         "content": "What is an interesting fact of Paris."
         }
     ]
-response = ask_chatgpt(messages)
+response = ask_llm(messages)
 print(response)

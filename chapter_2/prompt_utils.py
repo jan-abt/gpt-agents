@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()  # loading and setting the api key can be done in one step
 
 
-# Example function to query ChatGPT
+# Sends the messages to the LLM set in .env (OPENAI_MODEL at OPENAI_BASE_URL).
 def prompt_llm(messages, 
                model=os.getenv("OPENAI_MODEL", "gpt-4-1106-preview"), 
                base_url=None, 
