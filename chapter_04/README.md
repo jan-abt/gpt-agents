@@ -50,6 +50,19 @@ your machine:** read it before pressing Enter.
 4. **`autogen_coding_group.py`**: a group chat; watch the order in which the
    manager picks speakers. (Set to `human_input_mode="ALWAYS"` here; the book
    uses `"NEVER"`, which runs code unasked for up to 20 rounds.)
+5. **`data_scout.py`** (our addition: chapter 3's exercise 2, p. 65): the book's
+   Data Scout GPT, which needs ChatGPT's code interpreter, rebuilt with this
+   chapter's loop. An assistant with the book's Data Scout instructions
+   (`chapter_03/data_scout_v1.txt`, a Nate Silver persona) analyses
+   `chapter_03/netflix_titles.csv` (8,809 titles) one step at a time, writing
+   pandas code that you run with Enter. TODO 38 adapts the instructions (an
+   absolute data path, because the code runs inside `working/`; charts saved
+   as PNG files), 39 builds the two agents, 40 asks the question.
+   ```bash
+   (cd chapter_04 && python data_scout.py)
+   ```
+   Try follow-ups at the prompt: "Is the share of TV shows growing over the
+   years? Test it." Charts land in `chapter_04/working/`.
 
 ## How the agents are wired (scripts 2 and 3)
 
@@ -120,5 +133,6 @@ The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
   For Gemini, use its `base_url` and your key; agent runs use many requests.
 - The snake game needs `pygame-ce` (`pygame` has no build for Python 3.14):
   `pip install pygame-ce`.
+- `data_scout.py`'s charts need `pip install matplotlib seaborn` (about 20 MB).
 - Run from this folder (IntelliJ: working directory `chapter_04`), because
   `OAI_CONFIG_LIST` is looked up there. Generated code goes to `working/`.

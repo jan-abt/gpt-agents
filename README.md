@@ -24,7 +24,7 @@ page numbers, a hands-on walkthrough, and what we found with local models.
 | 10 | Reasoning | five techniques on problems with known answers | [chapter_10](chapter_10/README.md) |
 | 11 | Planning and feedback | a planner that replans from errors | [chapter_11](chapter_11/README.md) |
 
-The exercises are numbered **TODO 1–37** across the repo, each with its task
+The exercises are numbered **TODO 1–40** across the repo, each with its task
 description above the solution. In IntelliJ: **View → Tool Windows → TODO**
 (`Alt+6`).
 
@@ -112,11 +112,11 @@ Python 3.12 or newer (this repo was tested with 3.14).
   or with Homebrew: `brew install python`
 
 Then, in the repo folder, create the virtual environment and install
-everything the chapters use (118 packages, about 280 MB):
+everything the chapters use (124 packages, about 300 MB):
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install openai python-dotenv streamlit pypdf numpy fastapi uvicorn requests "ag2[openai]<1" pygame-ce py_trees scikit-learn plotly chromadb
+pip install openai python-dotenv streamlit pypdf numpy fastapi uvicorn requests "ag2[openai]<1" pygame-ce py_trees scikit-learn plotly chromadb matplotlib seaborn
 ```
 (Each chapter README also lists just the packages that chapter needs.)
 
