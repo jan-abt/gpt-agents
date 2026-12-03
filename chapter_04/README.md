@@ -82,7 +82,7 @@ your machine:** read it before pressing Enter.
    models can't see images, so it runs on **Gemini's free tier** (about 20
    requests a day; the script says so, and which model it uses, when it
    starts). Needs `chapter_04/.env` with the Gemini block from
-   `chapter_2/.env.example`. The image goes to Google's servers.
+   `chapter_02/.env.example`. The image goes to Google's servers.
    ```bash
    (cd chapter_04 && python 06_describe_image.py)
    ```

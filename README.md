@@ -13,7 +13,7 @@ page numbers, a hands-on walkthrough, and what we found with local models.
 | # | Chapter | Hands-on with | README |
 |---|---|---|---|
 | 1 | Introduction to agents | concepts only: the agent components map | [chapter_01](chapter_01/README.md) |
-| 2 | Harnessing LLMs | the chat API, message history, JSON output, prompt tactics | [chapter_2](chapter_2/README.md) |
+| 2 | Harnessing LLMs | the chat API, message history, JSON output, prompt tactics | [chapter_02](chapter_02/README.md) |
 | 3 | GPT assistants | **DIY GPTs** stage 1: personas + chat | [chapter_03](chapter_03/README.md) |
 | 4 | Multi-agent systems | AutoGen: proxy, critic, group chat | [chapter_04](chapter_04/README.md) |
 | 5 | Actions | function calling; SK ideas in plain Python; DIY GPTs stage 3 | [chapter_05](chapter_05/README.md) |
@@ -69,7 +69,7 @@ back.
 
 **Python:** the shared `.venv` (Python 3.14). Each chapter README lists its
 packages. **Settings:** each chapter has its own gitignored `.env` (chapter 4:
-`OAI_CONFIG_LIST`); `chapter_2/.env.example` is the template.
+`OAI_CONFIG_LIST`); `chapter_02/.env.example` is the template.
 
 **All commands in the guides run from the repo root, with the venv active.**
 Once per terminal, in the repo folder (wherever you cloned it):
@@ -173,7 +173,7 @@ They show up under a different name; put the name `lms ls` shows into your
 ```
 `lms ls` should list `qwen2.5-7b-instruct` and
 `text-embedding-nomic-embed-text-v1.5`. Then create the chapters' `.env` files
-from `chapter_2/.env.example`, as described in "Before starting".
+from `chapter_02/.env.example`, as described in "Before starting".
 
 ## About the book
 *AI Agents in Action* (Manning Publications) explores agents and assistants

@@ -29,7 +29,7 @@ import memory
 HERE = Path(__file__).resolve().parent
 INSTRUCTIONS_DIR = HERE.parent                  # chapter_03: the book's GPT instruction files
 
-load_dotenv(HERE / ".env")                       # diy_gpts/.env, same format as chapter_2/.env
+load_dotenv(HERE / ".env")                       # diy_gpts/.env, same format as chapter_02/.env
 client = OpenAI()
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 

@@ -7,7 +7,7 @@ book's version sent the image to OpenAI's GPT-4 Turbo with `requests`.
 
 Our local LM Studio models only read text, so this version uses Gemini's free
 tier, which can see images and accepts the same OpenAI-style request. Settings
-come from chapter_04/.env (gitignored), copied from chapter_2/.env.example's
+come from chapter_04/.env (gitignored), copied from chapter_02/.env.example's
 Gemini block: OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_MODEL.
 
 The one new idea: a user message's "content" can be a LIST of parts, here a

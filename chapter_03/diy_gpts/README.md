@@ -50,7 +50,7 @@ chapter 7.
 2. Create `.env` from the template and pick a provider by uncommenting its
    block:
    ```bash
-   cp chapter_2/.env.example chapter_03/diy_gpts/.env
+   cp chapter_02/.env.example chapter_03/diy_gpts/.env
    ```
    `.env` is gitignored, so your API key stays local.
 3. If you use LM Studio, start its server and load the model first:

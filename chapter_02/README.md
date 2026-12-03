@@ -21,9 +21,9 @@ talk to it with a list of role-tagged messages, and how you write them
 
 ## Walkthrough
 
-Start LM Studio (see the [study guide](../README.md)). Each script runs inside `chapter_2`:
+Start LM Studio (see the [study guide](../README.md)). Each script runs inside `chapter_02`:
 ```bash
-(cd chapter_2 && python 01_connecting.py)
+(cd chapter_02 && python 01_connecting.py)
 ```
 1. **`01_connecting.py`**: the smallest possible request, a system message plus
    one question ("What is the capital of France?").
@@ -60,6 +60,6 @@ Start LM Studio (see the [study guide](../README.md)). Each script runs inside `
   primary colours make green?" example).
 
 ## Setup notes
-`chapter_2/.env` (gitignored) is created from `.env.example`, which also
+`chapter_02/.env` (gitignored) is created from `.env.example`, which also
 explains which local model suits which chapter. Requests to Gemini's free tier
 are limited to about 20 per day per model.
