@@ -43,7 +43,7 @@ def api_is_up() -> bool:
 # TODO 7: describe the get_tasks function to the LLM.
 #
 # Return a list with one tool, in the same format as `tools` in
-# chapter_05/first_function.py:
+# chapter_05/01_first_function.py:
 #   - type "function", name "get_tasks"
 #   - a description the LLM can match requests against, e.g.
 #     "Get the user's list of daily tasks."
@@ -113,7 +113,7 @@ FUNCTIONS = {"get_tasks": get_tasks}
 #   - make a message {"role": "tool", "tool_call_id": call.id, "content": result}
 # Return the list of those messages.
 #
-# This is step 3-4 of parallel_functions.py in chapter 5.
+# This is step 3-4 of 03_parallel_functions.py in chapter 5.
 # ---------------------------------------------------------------------------
 def run_tool_calls(tool_calls) -> list[dict]:
     messages = []

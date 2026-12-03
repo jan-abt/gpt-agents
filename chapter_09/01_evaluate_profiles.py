@@ -18,8 +18,8 @@ deciding by feel, run every variant over the same batch of inputs and let a
 rubric decide.
 
 Run it from the repo root (uses OPENAI_* from chapter_09/.env):
-    .venv/bin/python chapter_09/evaluate_profiles.py            # first 4 requests
-    .venv/bin/python chapter_09/evaluate_profiles.py --all      # all 10 (slow on a CPU)
+    .venv/bin/python chapter_09/01_evaluate_profiles.py            # first 4 requests
+    .venv/bin/python chapter_09/01_evaluate_profiles.py --all      # all 10 (slow on a CPU)
 """
 import json
 import os
@@ -95,7 +95,7 @@ def recommend(variant: Path, request: dict) -> str:
 # scores from 1 to 5 but shows an example with 8 and 10, and its parser
 # (parsing_results.py) crashes as soon as a line doesn't look exactly like
 # "Key: value". A schema with "minimum": 1, "maximum": 5 makes the model
-# return exactly what the code can read (chapter 2's json_output.py).
+# return exactly what the code can read (chapter 2's 03_json_output.py).
 # Use temperature=0: a judge should be consistent.
 # ---------------------------------------------------------------------------
 SCORE = {"type": "integer", "minimum": 1, "maximum": 5}

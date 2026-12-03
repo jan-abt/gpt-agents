@@ -27,16 +27,16 @@ agent works.
 
 The embedding model must be loaded (`./start_lmstudio.sh` does that). Each script runs inside `chapter_08`:
 ```bash
-(cd chapter_08 && python document_vector_database.py)
+(cd chapter_08 && python 02_document_vector_database.py)
 ```
-1. **`document_vector_similarity.py`**: TF-IDF similarity of 8 sentences as a
+1. **`01_document_vector_similarity.py`**: TF-IDF similarity of 8 sentences as a
    heatmap (opens in the browser).
-2. **`document_vector_database.py`**: TF-IDF search. Try "blue sky", then
+2. **`02_document_vector_database.py`**: TF-IDF search. Try "blue sky", then
    "something to eat in the morning": it returns fox sentences (they share only
    "the").
-3. **`document_visualizing_embeddings.py`**: the same sentences as embeddings,
+3. **`03_document_visualizing_embeddings.py`**: the same sentences as embeddings,
    in 3D; the sky, breakfast and fox sentences form clusters.
-4. **`document_query_chromadb.py`**: embeddings in Chroma. "something to eat in
+4. **`04_document_query_chromadb.py`**: embeddings in Chroma. "something to eat in
    the morning" now finds the **breakfast** sentence, with no word in common.
 5. **DIY GPTs stage 2 with embeddings** (`chapter_03/diy_gpts/knowledge.py`,
    TODOs 17–19): pick **Calculus Made Easy**, switch **Search the book by**

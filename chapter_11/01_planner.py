@@ -24,8 +24,8 @@ multi-step goal (11.1). Writing the whole plan up front, then letting code
 execute it, keeps the steps in order and the LLM out of the bookkeeping.
 
 Run it from the repo root (uses OPENAI_* and EMBEDDING_MODEL from chapter_11/.env):
-    .venv/bin/python chapter_11/planner.py                    # the default goal
-    .venv/bin/python chapter_11/planner.py "your own goal"
+    .venv/bin/python chapter_11/01_planner.py                    # the default goal
+    .venv/bin/python chapter_11/01_planner.py "your own goal"
 """
 import json
 import os

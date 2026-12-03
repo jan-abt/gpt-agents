@@ -18,8 +18,8 @@ the same style, with answers worked out by hand - so a wrong answer is
 simply wrong, no judge needed (chapter 9's lesson).
 
 Run it from the repo root (uses OPENAI_* from chapter_10/.env):
-    .venv/bin/python chapter_10/reasoning_techniques.py           # all 4 problems (~25 min on a CPU)
-    .venv/bin/python chapter_10/reasoning_techniques.py --quick   # first 2 problems
+    .venv/bin/python chapter_10/01_reasoning_techniques.py           # all 4 problems (~25 min on a CPU)
+    .venv/bin/python chapter_10/01_reasoning_techniques.py --quick   # first 2 problems
 """
 import os
 import re

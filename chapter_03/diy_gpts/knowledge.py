@@ -202,7 +202,7 @@ def load_vectors(client, pdf_path: Path, chunks: list[str]) -> np.ndarray:
 # (vectors @ question) gives all the scores. np.argsort sorts them.
 #
 # This is the same measure as cosine_similarity() in chapter 8's
-# document_vector_database.py - only the vectors come from an embedding model
+# 02_document_vector_database.py - only the vectors come from an embedding model
 # instead of TF-IDF word counts.
 # ---------------------------------------------------------------------------
 def semantic_search(client, chunks: list[str], vectors: np.ndarray, question: str, k: int = 3) -> list[str]:

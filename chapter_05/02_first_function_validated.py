@@ -1,7 +1,7 @@
 """
 Checking a tool call's arguments before running it (our addition to chapter 5).
 
-first_function.py showed that the model only *proposes* a call. Our tests:
+01_first_function.py showed that the model only *proposes* a call. Our tests:
 asked for "a time travel movie" 10 times, local Qwen added a rating nobody
 asked for once. Here a proposal must pass two checks before it runs:
 
@@ -19,7 +19,7 @@ The same idea as chapter 4's Engineer + Reviewer, but checking the arguments
 BEFORE an action runs - what matters for actions you can't undo.
 
 Run it from the repo root (uses chapter_05/.env, the local Qwen):
-    (cd chapter_05 && python first_function_validated.py)
+    (cd chapter_05 && python 02_first_function_validated.py)
 It first tests the checker on arguments with known answers (some made up to be
 wrong), then runs the whole loop on a few questions.
 """
@@ -42,7 +42,7 @@ RATING_WORDS = {
     "terrible": ["terrible", "awful", "worst"],
 }
 
-# The tool as first_function.py describes it (the book's wording), so the model
+# The tool as 01_first_function.py describes it (the book's wording), so the model
 # can make the same mistakes as there.
 TOOLS = [{
     "type": "function",
@@ -65,7 +65,7 @@ TOOLS = [{
 
 
 def recommend(topic, rating=None):
-    """The real function (a stand-in, like parallel_functions.py's)."""
+    """The real function (a stand-in, like 03_parallel_functions.py's)."""
     title = "Back to the Future" if "time travel" in topic else "(no idea)"
     return f"{topic} ({rating or 'any rating'}): {title}"
 

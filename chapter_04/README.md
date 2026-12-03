@@ -24,29 +24,29 @@ talk to each other matters.
 Every script's task is a snake game. **These agents run model-written code on
 your machine:** read it before pressing Enter.
 ```bash
-(cd chapter_04 && python autogen_start.py)
+(cd chapter_04 && python 01_autogen_start.py)
 ```
-1. **`autogen_start.py`**: user proxy + assistant. At the prompt, **Enter**
+1. **`01_autogen_start.py`**: user proxy + assistant. At the prompt, **Enter**
    runs the code in the last message, **text** sends feedback, **`exit`**
    stops. If the model's reply has no ` ```python ` block, Enter sends an empty
    message (we saw Llama answer "your input was incomplete").
-2. **`autogen_coding_critic.py`**: after the Engineer answers, you're asked
+2. **`02_autogen_coding_critic.py`**: after the Engineer answers, you're asked
    first. Text goes to the Engineer as feedback; **Enter starts the nested chat
    with the Reviewer** (it doesn't run the code here), and the Reviewer's list of
    issues is sent to the Engineer, which revises. The user proxy tries its reply
    options in order: ask you → nested chat → run code, using the first that
    replies.
-3. **`autogen_coding_critic_cache.py`**: the same, cached in `.cache/42`; run
+3. **`03_autogen_coding_critic_cache.py`**: the same, cached in `.cache/42`; run
    it twice. Change `cache_seed` for a fresh answer. AG2 keys each LLM call on
    the **exact** request (all messages, model, settings): an identical request
    gets the stored answer, anything different goes to the LLM. Good for
    re-running, debugging and demos; rarely a hit in ongoing conversations,
    and it freezes answers, wrong ones included. The notes above
    `Cache.disk(...)` in the script explain it in full.
-4. **`autogen_coding_group.py`**: a group chat; watch the order in which the
+4. **`04_autogen_coding_group.py`**: a group chat; watch the order in which the
    manager picks speakers. (Set to `human_input_mode="ALWAYS"` here; the book
    uses `"NEVER"`, which runs code unasked for up to 20 rounds.)
-5. **`data_scout.py`** (our addition: chapter 3's exercise 2, p. 65): the book's
+5. **`05_data_scout.py`** (our addition: chapter 3's exercise 2, p. 65): the book's
    Data Scout GPT, which needs ChatGPT's code interpreter, rebuilt with this
    chapter's loop. An assistant with the book's Data Scout instructions
    (`chapter_03/data_scout_v1.txt`, a Nate Silver persona) analyses
@@ -55,7 +55,7 @@ your machine:** read it before pressing Enter.
    absolute data path, because the code runs inside `working/`; charts saved
    as PNG files), 39 builds the two agents, 40 asks the question.
    ```bash
-   (cd chapter_04 && python data_scout.py)
+   (cd chapter_04 && python 05_data_scout.py)
    ```
    Try follow-ups at the prompt: "Is the share of TV shows growing over the
    years? Test it." Charts land in `chapter_04/working/` (the question asks
@@ -75,7 +75,7 @@ your machine:** read it before pressing Enter.
    and the real code in the same reply never ran. After a failed step, up to
    3 of Data Scout's fixes run without asking (`AUTO-RETRY 1 of 3`); then
    you're asked again, to give a hint (e.g. which pandas call to use) or stop.
-6. **`describe_image.py`**: in the book, an AutoGen Studio "skill" (4.1): a
+6. **`06_describe_image.py`**: in the book, an AutoGen Studio "skill" (4.1): a
    plain function agents can call as a tool. It sends `animals.png` to a
    vision model; the new idea is a user message whose `content` is a **list
    of parts**, text plus the image as base64 in a `data:` URL. Our local
@@ -84,7 +84,7 @@ your machine:** read it before pressing Enter.
    starts). Needs `chapter_04/.env` with the Gemini block from
    `chapter_2/.env.example`. The image goes to Google's servers.
    ```bash
-   (cd chapter_04 && python describe_image.py)
+   (cd chapter_04 && python 06_describe_image.py)
    ```
    Gemini's answer for `animals.png` matched the picture: three cats, a dog,
    four rats or mice, a living room (it skipped the basket of nuts).
@@ -136,7 +136,7 @@ user_proxy.register_nested_chats(
     trigger=engineer,
 )
 ```
-The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
+The same notes are in `02_autogen_coding_critic.py`, above `register_nested_chats`.
 
 ## What works where
 
@@ -144,7 +144,7 @@ The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
 |---|---|
 | 4.2–4.3 AutoGen | ✅ with **AG2 0.14** (below) |
 | 4.1 AutoGen Studio | ❌ doesn't install on Python 3.14; today's version no longer matches the book's UI |
-| `describe_image.py` | ✅ on Gemini's free tier (step 6); our local models can't see images |
+| `06_describe_image.py` | ✅ on Gemini's free tier (step 6); our local models can't see images |
 
 ## Setup notes
 - `pip install pyautogen` now installs Microsoft's rewritten AutoGen with a
@@ -156,10 +156,10 @@ The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
   For Gemini, use its `base_url` and your key; agent runs use many requests.
 - The snake game needs `pygame-ce` (`pygame` has no build for Python 3.14):
   `pip install pygame-ce`.
-- `data_scout.py`'s charts need `pip install matplotlib seaborn` (about 20 MB).
+- `05_data_scout.py`'s charts need `pip install matplotlib seaborn` (about 20 MB).
 - Run from this folder (IntelliJ: working directory `chapter_04`), because
   `OAI_CONFIG_LIST` is looked up there. Generated code runs inside `working/`:
   AG2 saves each block as a temporary `tmp_code_….py`, runs it, and deletes it
   again, so only files the code itself creates (such as charts) stay there.
-  The code itself remains visible in the terminal conversation. (`data_scout.py`
+  The code itself remains visible in the terminal conversation. (`05_data_scout.py`
   keeps the files until it ends; see step 5.)

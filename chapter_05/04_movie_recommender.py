@@ -27,7 +27,7 @@ Two ways to combine them, as in the book:
      {{SeenMoviesPlugin.LoadSeenMovies}} (5.4.3).
 
 Run it from the repo root (it uses OPENAI_* from chapter_05/.env):
-    .venv/bin/python chapter_05/movie_recommender.py
+    .venv/bin/python chapter_05/04_movie_recommender.py
 """
 import json
 import os

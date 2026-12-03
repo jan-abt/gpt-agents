@@ -58,7 +58,7 @@ manager = GroupChatManager(groupchat=groupchat, llm_config=llm_config)
 
 task = """Write a snake game using Pygame."""
 
-# Cached like autogen_coding_critic_cache.py (see the notes there), in .cache/43/.
+# Cached like 03_autogen_coding_critic_cache.py (see the notes there), in .cache/43/.
 with Cache.disk(cache_seed=43) as cache:
     res = user_proxy.initiate_chat(
         recipient=manager,

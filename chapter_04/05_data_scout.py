@@ -3,7 +3,7 @@ Data Scout: chapter 3's data-analysis GPT, rebuilt with chapter 4's AutoGen.
 
 Book: chapter 3, exercise 2 "Data Analysis Assistant" (p. 65) and section 3.2
 "Building a GPT that can do data science" (p. 44). In ChatGPT, Data Scout uses
-the code interpreter. Here that is AutoGen's loop from autogen_start.py:
+the code interpreter. Here that is AutoGen's loop from 01_autogen_start.py:
 
     Data Scout (an assistant with an LLM) writes pandas code
       -> the user proxy runs it, after you press Enter    (in chapter_04/working/,
@@ -17,7 +17,7 @@ THIS RUNS CODE THE LLM WRITES, ON YOUR MACHINE: read it before pressing Enter.
 At the prompt: Enter runs the code, text is sent as feedback, `exit` stops.
 
 Run it from the repo root (uses chapter_04/OAI_CONFIG_LIST):
-    (cd chapter_04 && python data_scout.py)
+    (cd chapter_04 && python 05_data_scout.py)
 Charts need matplotlib (pip install matplotlib seaborn, about 20 MB); without it,
 ask for tables only.
 """
@@ -85,7 +85,7 @@ def data_scout_system_message() -> str:
 
 
 # ---------------------------------------------------------------------------
-# TODO 39: the two agents - the same pattern as autogen_start.py.
+# TODO 39: the two agents - the same pattern as 01_autogen_start.py.
 #
 #   data_scout: an AssistantAgent with the LLM and the system message above
 #   user_proxy: a UserProxyAgent that asks you before every step
@@ -94,7 +94,7 @@ def data_scout_system_message() -> str:
 #               (here a RetryingUserProxy: after a failed step, up to 3 fixes
 #               run without asking - see the class)
 #
-# Unlike autogen_start.py, the code runs through a LocalCommandLineCodeExecutor:
+# Unlike 01_autogen_start.py, the code runs through a LocalCommandLineCodeExecutor:
 # AG2's default runner deletes each tmp_code_....py right after running it,
 # this one keeps the files, so you can open them in working/ while the chat
 # waits for you. (They're removed when the script ends: see the bottom.)

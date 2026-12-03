@@ -26,36 +26,19 @@ result back.
 ## Walkthrough
 
 ```bash
-(cd chapter_05 && python first_function.py)
+(cd chapter_05 && python 01_first_function.py)
 ```
-1. **`first_function.py`**: one tool, two questions. The output is the *request*
+1. **`01_first_function.py`**: one tool, two questions. The output is the *request*
    only (`Function(arguments=..., name='recommend')`). The second question
    asks for a *good* movie, so its `"rating": "good"` is right; the optional
    `rating` stays out when nothing asks for it. Mostly: asked for "a time
-   travel movie" 10 times, Qwen added a rating once (see step 5).
-2. **`parallel_functions.py`**: the full loop: request → run `recommend()` →
-   `tool` message → answer. Three items in one question needs three calls in
-   one reply. Change the question to one item to see it with a weaker model.
-3. **`movie_recommender.py`** (from the repo root:
-   `python chapter_05/movie_recommender.py`): section 5.4 without
-   Semantic Kernel. TODO 10 native function (`seen_movies.txt`), TODO 11 the
-   "kernel" filling `{{$input}}` and `{{SeenMoviesPlugin.LoadSeenMovies}}`,
-   TODO 12 turning the book's `plugins/Recommender/Recommend_Movies` prompt
-   folder into a function.
-4. **DIY GPTs stage 3** (the chapter 3 custom action, done with this chapter's
-   loop). Start the task API, then the app, and pick **Task Organizer**:
-   ```bash
-   (cd chapter_03 && uvicorn daily_tasks_api:app --port 8100)
-   ```
-   Read `diy_gpts/actions.py` TODOs 7–9; the **Actions** panel shows each call
-   and its result. Compare <http://localhost:8100/docs>, the OpenAPI spec
-   ChatGPT would read.
-5. **`first_function_validated.py`** (our addition): checking a call's arguments
+   travel movie" 10 times, Qwen added a rating once (see step 2).
+2. **`02_first_function_validated.py`** (our addition): checking a call's arguments
    *before* it runs, like chapter 4's critic but for actions. TODO 41 a code
    check, 42 an LLM checker with its own role, 43 a loop that asks the model
    again with the checker's reason (at most 3 tries, then ask the user).
    ```bash
-   (cd chapter_05 && python first_function_validated.py)
+   (cd chapter_05 && python 02_first_function_validated.py)
    ```
    It tests the checks on 10 arguments with known answers (some made up
    wrong), then runs the loop. With Qwen as the checker:
@@ -68,6 +51,24 @@ result back.
      word at all); the **LLM** judges what needs understanding (does "worst"
      fit `good`? is the topic right?).
    Fed back the reason, the model fixed a wrong call on the next try.
+
+3. **`03_parallel_functions.py`**: the full loop: request → run `recommend()` →
+   `tool` message → answer. Three items in one question needs three calls in
+   one reply. Change the question to one item to see it with a weaker model.
+4. **`04_movie_recommender.py`** (from the repo root:
+   `python chapter_05/04_movie_recommender.py`): section 5.4 without
+   Semantic Kernel. TODO 10 native function (`seen_movies.txt`), TODO 11 the
+   "kernel" filling `{{$input}}` and `{{SeenMoviesPlugin.LoadSeenMovies}}`,
+   TODO 12 turning the book's `plugins/Recommender/Recommend_Movies` prompt
+   folder into a function.
+5. **DIY GPTs stage 3** (the chapter 3 custom action, done with this chapter's
+   loop). Start the task API, then the app, and pick **Task Organizer**:
+   ```bash
+   (cd chapter_03 && uvicorn daily_tasks_api:app --port 8100)
+   ```
+   Read `diy_gpts/actions.py` TODOs 7–9; the **Actions** panel shows each call
+   and its result. Compare <http://localhost:8100/docs>, the OpenAPI spec
+   ChatGPT would read.
 
 ## What we found
 | Model | Single call | Parallel (3 in one reply) |

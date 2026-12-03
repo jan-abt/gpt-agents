@@ -23,11 +23,11 @@ talk to it with a list of role-tagged messages, and how you write them
 
 Start LM Studio (see the [study guide](../README.md)). Each script runs inside `chapter_2`:
 ```bash
-(cd chapter_2 && python connecting.py)
+(cd chapter_2 && python 01_connecting.py)
 ```
-1. **`connecting.py`**: the smallest possible request, a system message plus
+1. **`01_connecting.py`**: the smallest possible request, a system message plus
    one question ("What is the capital of France?").
-2. **`message_history.py`**: the `messages` list in the code is a hand-written
+2. **`02_message_history.py`**: the `messages` list in the code is a hand-written
    earlier exchange (question, answer "Paris") plus a new question ("an
    interesting fact of Paris") that only makes sense with that history; all
    of it is sent in one request. The printout is the **response** only, so the
@@ -35,10 +35,10 @@ Start LM Studio (see the [study guide](../README.md)). Each script runs inside `
    is `usage.prompt_tokens`, which counts every message sent. To see the
    request too, add `print("SENT:", json.dumps(messages, indent=4))` before
    `ask_llm(messages)`.
-3. **`json_output.py`**: `response_format` with a JSON schema forces the
+3. **`03_json_output.py`**: `response_format` with a JSON schema forces the
    reply into a fixed structure (`city`, `interesting_fact`) that code can
    read. Used again in chapters 9 and 11.
-4. **`prompt_engineering.py`**: a menu of the tactics in `prompts/`. Most files
+4. **`04_prompt_engineering.py`**: a menu of the tactics in `prompts/`. Most files
    hold two versions of a prompt (weaker, then better); compare the answers.
    - `using_delimiters.jsonl`: without tags, the model *answered* "What time
      does the museum open?" instead of translating it; with `<text>` tags it
@@ -46,7 +46,7 @@ Start LM Studio (see the [study guide](../README.md)). Each script runs inside `
    - `provide_examples.jsonl` (one prompt): an example exchange plus the
      explicit rule "limit all future replies to a single sentence". In our
      tests, examples without that rule gave long replies.
-5. `lmstudio_server.py`: LM Studio's own minimal example ("answer in rhymes").
+5. `05_lmstudio_server.py`: LM Studio's own minimal example ("answer in rhymes").
    Its original `model="local-model"` only worked with a single model loaded;
    with several, LM Studio answers `400 Invalid model identifier`. It now reads
    `OPENAI_MODEL` from `.env` like the other scripts.

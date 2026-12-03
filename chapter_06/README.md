@@ -31,16 +31,16 @@ structure (steps, fallbacks, retries), and its nodes can be LLM calls: an
 
 ## Walkthrough
 
-1. **`first_btree.py`** (6.1.3):
+1. **`01_first_btree.py`** (6.1.3):
    ```bash
-   python chapter_06/first_btree.py
+   python chapter_06/01_first_btree.py
    ```
    Selector → (has apple → eat apple) or (has pear → eat pear). It eats the
    apple every tick, because the selector stops at the first success. Change
    `HasApple` to `if False:` and the selector falls back to the pear.
-2. **`coding_challenge_abt.py`** (6.3.2, rebuilt for local models):
+2. **`02_coding_challenge_abt.py`** (6.3.2, rebuilt for local models):
    ```bash
-   python chapter_06/coding_challenge_abt.py
+   python chapter_06/02_coding_challenge_abt.py
    ```
    ```
    -^- Retry (3 attempts)                TODO 16

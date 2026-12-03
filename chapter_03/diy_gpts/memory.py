@@ -50,7 +50,7 @@ def forget_all(path: Path = STORE) -> None:
 # short sentences, e.g. ["The user is vegetarian.", "The user likes time
 # travel movies."] - or [] when there is nothing personal to remember.
 #
-# Ask for JSON with response_format json_schema (chapter 2's json_output.py)
+# Ask for JSON with response_format json_schema (chapter 2's 03_json_output.py)
 # so the reply can be parsed reliably: {"facts": ["...", "..."]}.
 #
 # Compare the book's listing 8.10, which summarises the whole conversation.

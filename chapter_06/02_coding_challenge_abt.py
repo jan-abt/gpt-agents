@@ -30,7 +30,7 @@ temporary folder, with a 10-second time limit). Add --yes to skip the
 question once you trust it.
 
 Run it from the repo root (uses OPENAI_* from chapter_06/.env):
-    .venv/bin/python chapter_06/coding_challenge_abt.py
+    .venv/bin/python chapter_06/02_coding_challenge_abt.py
 """
 import json
 import os
@@ -103,7 +103,7 @@ TESTS = [  # (grid, x, y, expected)
 
 
 def ask_llm(system: str, user: str) -> str:
-    """One chat request - the same call as chapter 2's connecting.py."""
+    """One chat request - the same call as chapter 2's 01_connecting.py."""
     response = client.chat.completions.create(
         model=MODEL, temperature=0.3,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -171,7 +171,7 @@ class Hacker(py_trees.behaviour.Behaviour):
 # as self.bb.judged. Print the review part of the reply (the text before the
 # code block), so you can see what the Judge found.
 #
-# This is the "critic" idea from chapter 4 (autogen_coding_critic.py), now as
+# This is the "critic" idea from chapter 4 (02_autogen_coding_critic.py), now as
 # a fixed step in a tree instead of a nested chat.
 # ---------------------------------------------------------------------------
 JUDGE_ROLE = (

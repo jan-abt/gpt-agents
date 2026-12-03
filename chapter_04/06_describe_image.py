@@ -15,8 +15,8 @@ text part (the question) and an image part (the image as base64 text in a
 data: URL, because JSON can only carry text).
 
 Run it from the repo root (the image goes to Google's servers):
-    (cd chapter_04 && python describe_image.py)
-    (cd chapter_04 && python describe_image.py some_other_picture.jpg)
+    (cd chapter_04 && python 06_describe_image.py)
+    (cd chapter_04 && python 06_describe_image.py some_other_picture.jpg)
 """
 import base64
 import mimetypes

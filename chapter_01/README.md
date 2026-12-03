@@ -20,8 +20,8 @@ one of these. Where to find each in this repo:
 | Actions / tools | what it can *do* | ch 5 function calling; DIY GPTs stage 3 (`actions.py`) |
 | Knowledge | reference material it can look up | DIY GPTs stage 2 (`knowledge.py`); ch 8 embeddings |
 | Memory | what it learns and keeps while working | DIY GPTs stage 4 (`memory.py`) |
-| Reasoning and evaluation | thinking step by step, checking answers | ch 10 (`reasoning_techniques.py`); ch 9 judge |
-| Planning and feedback | breaking a goal into steps, recovering from errors | ch 11 (`planner.py`); ch 6 retry tree |
+| Reasoning and evaluation | thinking step by step, checking answers | ch 10 (`01_reasoning_techniques.py`); ch 9 judge |
+| Planning and feedback | breaking a goal into steps, recovering from errors | ch 11 (`01_planner.py`); ch 6 retry tree |
 
 **1.3 Why now (p. 9).** LLMs became good enough to drive these components.
 

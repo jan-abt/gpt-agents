@@ -78,16 +78,16 @@ source .venv/bin/activate
 ```
 Then `python`, `pip`, `streamlit` and `uvicorn` are the venv's. Scripts that
 must run inside their chapter folder are written as
-`(cd chapter_04 && python autogen_start.py)`: the parentheses bring you back
+`(cd chapter_04 && python 01_autogen_start.py)`: the parentheses bring you back
 to the root afterwards. In IntelliJ, the project's interpreter is this `.venv`.
 
 ## Suggested route for one session
-1. Chapters 1–2 (30 min): components; `connecting.py`, `message_history.py`,
-   `prompt_engineering.py`.
+1. Chapters 1–2 (30 min): components; `01_connecting.py`, `02_message_history.py`,
+   `04_prompt_engineering.py`.
 2. Chapters 3, 5, 8 together (60 min): DIY GPTs stages 1 → 3 → 2 + 4, the app
    growing component by component.
-3. Chapter 4 (20 min): `autogen_coding_critic.py`.
-4. Chapter 6 (20 min): `first_btree.py`, then the coding-challenge tree.
+3. Chapter 4 (20 min): `02_autogen_coding_critic.py`.
+4. Chapter 6 (20 min): `01_first_btree.py`, then the coding-challenge tree.
 5. Chapter 7 (10 min): the streaming chat app.
 6. Chapters 9–10 (read the results; the runs take 15–25 min each on a CPU,
    so start one early).
