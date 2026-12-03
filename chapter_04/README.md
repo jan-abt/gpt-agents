@@ -16,10 +16,6 @@ talk to each other matters.
   agent by agent (it can lose information, like the telephone game); a group
   chat shares one conversation, with a manager LLM choosing who speaks next.
 - **Cache (4.2.3, p. 81):** stored replies make reruns instant and identical.
-- **CrewAI (4.4–4.5, p. 84–95):** the same goal with a different design:
-  agents with role, goal and backstory work through explicit tasks,
-  sequentially or hierarchically. **AgentOps (4.4.2, p. 87)** shows the cost:
-  one joke from the book's crew cost over 50 cents on GPT-4.
 - **Agent-written code is fragile:** libraries change after the model's
   training, so the book prefers giving agents tested tools (chapter 5).
 
@@ -135,8 +131,6 @@ The same notes are in `autogen_coding_critic.py`, above `register_nested_chats`.
 |---|---|
 | 4.2–4.3 AutoGen | ✅ with **AG2 0.14** (below) |
 | 4.1 AutoGen Studio | ❌ doesn't install on Python 3.14; today's version no longer matches the book's UI |
-| 4.4–4.5 CrewAI | ❌ needs Python ≤ 3.13 (read for the ideas) |
-| 4.4.2 AgentOps | a cloud service (sign-up; conversations go to their servers) |
 | `describe_image.py` | needs a vision model and an OpenAI key |
 
 ## Setup notes
