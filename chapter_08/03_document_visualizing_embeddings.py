@@ -33,39 +33,47 @@ documents = [
     "The dog is lazy but the brown fox is quick!"
 ]
 
-# Generate embeddings for each document
-embeddings = [get_embedding(doc) for doc in documents]
+def main():
+    """Embed the documents and show them in a 3D plot."""
+    # Generate embeddings for each document
+    embeddings = [get_embedding(doc) for doc in documents]
 
-# Convert embeddings to a numpy array for PCA
-embeddings_array = np.array(embeddings)
+    # Convert embeddings to a numpy array for PCA
+    embeddings_array = np.array(embeddings)
 
-print(embeddings_array.shape)
+    print(embeddings_array.shape)
 
-# Applying PCA to reduce dimensions to 3
-pca = PCA(n_components=3)
-reduced_embeddings = pca.fit_transform(embeddings_array)
+    # Applying PCA to reduce dimensions to 3
+    pca = PCA(n_components=3)
+    reduced_embeddings = pca.fit_transform(embeddings_array)
 
-# Creating a 3D plot using Plotly
-fig = go.Figure(data=[go.Scatter3d(
-    x=reduced_embeddings[:,0],
-    y=reduced_embeddings[:,1],
-    z=reduced_embeddings[:,2],
-    mode='markers+text',
-    text=documents,  # Adding document texts for hover
-    hoverinfo='text',  # Showing only the text on hover
-    marker=dict(
-        size=12,
-        color=list(range(len(documents))),  # Assigning a unique color to each document
-        opacity=0.8
-    )
-)])
+    # Creating a 3D plot using Plotly
+    fig = go.Figure(data=[go.Scatter3d(
+        x=reduced_embeddings[:,0],
+        y=reduced_embeddings[:,1],
+        z=reduced_embeddings[:,2],
+        mode='markers+text',
+        text=documents,  # Adding document texts for hover
+        hoverinfo='text',  # Showing only the text on hover
+        marker=dict(
+            size=12,
+            color=list(range(len(documents))),  # Assigning a unique color to each document
+            opacity=0.8
+        )
+    )])
 
-# Adding titles and labels to the plot
-fig.update_layout(title="3D Plot of Document Embeddings",
-                  scene=dict(
-                      xaxis_title='PCA Component 1',
-                      yaxis_title='PCA Component 2',
-                      zaxis_title='PCA Component 3'
-                  ))
+    # Adding titles and labels to the plot
+    fig.update_layout(title="3D Plot of Document Embeddings",
+                      scene=dict(
+                          xaxis_title='PCA Component 1',
+                          yaxis_title='PCA Component 2',
+                          zaxis_title='PCA Component 3'
+                      ))
 
-fig.show()
+    fig.show()
+
+
+# Runs only when you start this file directly (python 03_document_visualizing_embeddings.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

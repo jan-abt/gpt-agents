@@ -56,12 +56,20 @@ critic = AssistantAgent(
 groupchat = GroupChat(agents=[user_proxy, engineer, critic], messages=[], max_round=20)
 manager = GroupChatManager(groupchat=groupchat, llm_config=llm_config)
 
-task = """Write a snake game using Pygame."""
+def main():
+    """Start the group chat through the manager."""
+    task = """Write a snake game using Pygame."""
 
-# Cached like 03_autogen_coding_critic_cache.py (see the notes there), in .cache/43/.
-with Cache.disk(cache_seed=43) as cache:
-    res = user_proxy.initiate_chat(
-        recipient=manager,
-        message=task,
-        cache=cache,
-    )
+    # Cached like 03_autogen_coding_critic_cache.py (see the notes there), in .cache/43/.
+    with Cache.disk(cache_seed=43) as cache:
+        res = user_proxy.initiate_chat(
+            recipient=manager,
+            message=task,
+            cache=cache,
+        )
+
+
+# Runs only when you start this file directly (python 04_autogen_coding_group.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

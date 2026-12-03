@@ -27,23 +27,31 @@ def ask_llm(messages):
     return response.choices[0].message.content
 
 
-messages = [
-    {
-        "role": "system",
-        "content": "You are a helpful assistant."  
-        },
-    {
-        "role": "user",
-        "content": "What is the captial of France?"
-        },
-    {
-        "role": "assistant",
-        "content": "The capital of France is Paris."
-        },
-    {
-        "role": "user",
-        "content": "What is an interesting fact of Paris."
-        }
-    ]
-response = ask_llm(messages)
-print(response)
+def main():
+    """Send an earlier exchange plus a new question, and print the answer."""
+    messages = [
+        {
+            "role": "system",
+            "content": "You are a helpful assistant."  
+            },
+        {
+            "role": "user",
+            "content": "What is the captial of France?"
+            },
+        {
+            "role": "assistant",
+            "content": "The capital of France is Paris."
+            },
+        {
+            "role": "user",
+            "content": "What is an interesting fact of Paris."
+            }
+        ]
+    response = ask_llm(messages)
+    print(response)
+
+
+# Runs only when you start this file directly (python 02_message_history.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

@@ -14,13 +14,6 @@ documents = [
     "The dog is lazy but the brown fox is quick!"
 ]
 
-# Step 1: Vectorize with TF-IDF Vectorizer
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(documents)
-
-# Step 2: Store vectors in a simple vector database (here, a list)
-vector_database = X.toarray()
-
 # Step 3: Cosine Similarity Search Function
 def cosine_similarity_search(query, database, vectorizer, top_n=5):
     query_vec = vectorizer.transform([query]).toarray()
@@ -28,17 +21,31 @@ def cosine_similarity_search(query, database, vectorizer, top_n=5):
     top_indices = np.argsort(-similarities)[:top_n]  # Top n indices
     return [(idx, similarities[idx]) for idx in top_indices]
 
-# Input Loop for Search Queries
-while True:
-    query = input("Enter a search query (or 'exit' to stop): ")
-    if query.lower() == 'exit':
-        break
-    top_n = int(input("How many top matches do you want to see? "))
-    search_results = cosine_similarity_search(query, vector_database, vectorizer, top_n)
+def main():
+    """Build the TF-IDF vector database, then answer search queries until 'exit'."""
+    # Step 1: Vectorize with TF-IDF Vectorizer
+    vectorizer = TfidfVectorizer()
+    X = vectorizer.fit_transform(documents)
+
+    # Step 2: Store vectors in a simple vector database (here, a list)
+    vector_database = X.toarray()
+
+    # Input Loop for Search Queries
+    while True:
+        query = input("Enter a search query (or 'exit' to stop): ")
+        if query.lower() == 'exit':
+            break
+        top_n = int(input("How many top matches do you want to see? "))
+        search_results = cosine_similarity_search(query, vector_database, vectorizer, top_n)
     
-    print("Top Matched Documents:")
-    for idx, score in search_results:
-        print(f"- {documents[idx]} (Score: {score:.4f})")
+        print("Top Matched Documents:")
+        for idx, score in search_results:
+            print(f"- {documents[idx]} (Score: {score:.4f})")
 
-    print("\n")
+        print("\n")
 
+
+# Runs only when you start this file directly (python 02_document_vector_database.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

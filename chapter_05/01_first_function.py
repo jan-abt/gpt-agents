@@ -47,11 +47,19 @@ def ask_llm(user_message):
     return response.choices[0].message.tool_calls[0].function
 
 
-# Example usage
-user = "Can you please recommend me a time travel movie?"
-response = ask_llm(user)
-print(response)
+def main():
+    """Ask two questions and print the function call the model proposes for each."""
+    # Example usage
+    user = "Can you please recommend me a time travel movie?"
+    response = ask_llm(user)
+    print(response)
 
-user = "Can you please recommend me a good time travel movie?"
-response = ask_llm(user)
-print(response)
+    user = "Can you please recommend me a good time travel movie?"
+    response = ask_llm(user)
+    print(response)
+
+
+# Runs only when you start this file directly (python 01_first_function.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

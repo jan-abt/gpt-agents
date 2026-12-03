@@ -78,8 +78,16 @@ user_proxy.register_nested_chats(
     trigger=engineer,  # condition=my_condition,
 )
 
-task = """Write a snake game using Pygame."""
+def main():
+    """Start the chat with the Engineer; the critic joins through the nested chat."""
+    task = """Write a snake game using Pygame."""
 
-res = user_proxy.initiate_chat(
-    recipient=engineer, message=task, max_turns=2, summary_method="last_msg"
-)
+    res = user_proxy.initiate_chat(
+        recipient=engineer, message=task, max_turns=2, summary_method="last_msg"
+    )
+
+
+# Runs only when you start this file directly (python 02_autogen_coding_critic.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

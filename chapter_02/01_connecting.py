@@ -22,15 +22,23 @@ def ask_llm(user_messages):
     return response.choices[0].message.content
 
 
-messages=[
-    {
-        "role": "system",
-        "content": "You are a helpful assistant."
-    },
-    {
-        "role": "user",
-        "content": "What is the capital of France?"
-    }
-]
-response = ask_llm(messages)
-print(response)
+def main():
+    """Send one question and print the answer."""
+    messages=[
+        {
+            "role": "system",
+            "content": "You are a helpful assistant."
+        },
+        {
+            "role": "user",
+            "content": "What is the capital of France?"
+        }
+    ]
+    response = ask_llm(messages)
+    print(response)
+
+
+# Runs only when you start this file directly (python 01_connecting.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

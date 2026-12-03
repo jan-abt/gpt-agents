@@ -82,7 +82,14 @@ def which_model_note() -> str:
     )
 
 
-if __name__ == "__main__":
+def main():
+    """Say which model is used, then describe the image (animals.png, or the one given)."""
     print(which_model_note())
     print(FREE_TIER_NOTE, "\n")
     print(describe_image(*sys.argv[1:2]))
+
+
+# Runs only when you start this file directly (python 06_describe_image.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

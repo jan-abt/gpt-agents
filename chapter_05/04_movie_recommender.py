@@ -117,7 +117,8 @@ def load_semantic_function(folder: Path):
     return run
 
 
-if __name__ == "__main__":
+def main():
+    """Run both ways of combining native and semantic functions."""
     print(f"Model: {MODEL}\n")
 
     # 1. Code chains the two (5.4.1 + 5.4.2): native result -> semantic input.
@@ -142,3 +143,9 @@ if __name__ == "__main__":
         model=MODEL, messages=[{"role": "user", "content": filled}], temperature=0, max_tokens=256,
     ).choices[0].message.content
     print("\nLLM reply:\n" + reply)
+
+
+# Runs only when you start this file directly (python 04_movie_recommender.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

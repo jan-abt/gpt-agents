@@ -79,37 +79,45 @@ user_proxy.register_nested_chats(
     trigger=engineer,  # condition=my_condition,
 )
 
-task = """Write a snake game using Pygame."""
+def main():
+    """Start the critic chat, with every LLM answer cached in .cache/42/."""
+    task = """Write a snake game using Pygame."""
 
-# Cache: a store of earlier LLM answers, so an identical request isn't sent again.
-#
-# Cache.disk(cache_seed=42) is a small database in .cache/42/, relative to the folder
-# you run the script from (chapter_04/.cache/42/, gitignored). The number is only a
-# label: another number is a separate, empty cache. Without a cache, AG2 caches nothing.
-#
-# For every LLM call inside the `with` block (the Engineer's, and the Reviewer's in the
-# nested chat too), AG2 builds a key from the EXACT request - all messages, model,
-# temperature and other settings:
-#   key found     -> the stored answer is returned: no LLM call, instant
-#   key not found -> LM Studio is called, and the answer is stored under that key
-# So a second run with the same inputs replays the same conversation, instantly. Type
-# different feedback and that request (and every later one) is new. For a fresh run,
-# change 42 or delete chapter_04/.cache/.
-#
-# Useful for: re-running the same task while developing, debugging or demonstrating;
-# resuming a long run; fixed steps whose prompt is fully determined by the input.
-# Rarely helps: ongoing conversations (each request carries the growing history, so
-# one different word earlier makes everything after it new) and different tasks.
-# Cautions: it freezes answers, wrong ones included, and makes techniques that rely on
-# variation (self-consistency voting, chapter 10) pointless; answers can go stale.
-# Related but different: many LLM servers reuse the shared BEGINNING of a prompt (the
-# system message and history) even when the end differs ("prefix" or prompt caching),
-# which suits everyday agent traffic better than this exact-match cache.
-with Cache.disk(cache_seed=42) as cache:
-    res = user_proxy.initiate_chat(
-        recipient=engineer,
-        message=task,
-        max_turns=2,
-        summary_method="last_msg",
-        cache=cache,
-    )
+    # Cache: a store of earlier LLM answers, so an identical request isn't sent again.
+    #
+    # Cache.disk(cache_seed=42) is a small database in .cache/42/, relative to the folder
+    # you run the script from (chapter_04/.cache/42/, gitignored). The number is only a
+    # label: another number is a separate, empty cache. Without a cache, AG2 caches nothing.
+    #
+    # For every LLM call inside the `with` block (the Engineer's, and the Reviewer's in the
+    # nested chat too), AG2 builds a key from the EXACT request - all messages, model,
+    # temperature and other settings:
+    #   key found     -> the stored answer is returned: no LLM call, instant
+    #   key not found -> LM Studio is called, and the answer is stored under that key
+    # So a second run with the same inputs replays the same conversation, instantly. Type
+    # different feedback and that request (and every later one) is new. For a fresh run,
+    # change 42 or delete chapter_04/.cache/.
+    #
+    # Useful for: re-running the same task while developing, debugging or demonstrating;
+    # resuming a long run; fixed steps whose prompt is fully determined by the input.
+    # Rarely helps: ongoing conversations (each request carries the growing history, so
+    # one different word earlier makes everything after it new) and different tasks.
+    # Cautions: it freezes answers, wrong ones included, and makes techniques that rely on
+    # variation (self-consistency voting, chapter 10) pointless; answers can go stale.
+    # Related but different: many LLM servers reuse the shared BEGINNING of a prompt (the
+    # system message and history) even when the end differs ("prefix" or prompt caching),
+    # which suits everyday agent traffic better than this exact-match cache.
+    with Cache.disk(cache_seed=42) as cache:
+        res = user_proxy.initiate_chat(
+            recipient=engineer,
+            message=task,
+            max_turns=2,
+            summary_method="last_msg",
+            cache=cache,
+        )
+
+
+# Runs only when you start this file directly (python 03_autogen_coding_critic_cache.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

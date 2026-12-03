@@ -46,25 +46,33 @@ class EatPear(py_trees.behaviour.Behaviour):
         return py_trees.common.Status.SUCCESS
 
 
-# Create the behavior tree nodes
-has_apple = HasApple(name="Has apple")
-eat_apple = EatApple(name="Eat apple")
-sequence_1 = py_trees.composites.Sequence(name="Sequence 1", memory=True)
-sequence_1.add_children([has_apple, eat_apple])
+def main():
+    """Build the tree and tick it three times."""
+    # Create the behavior tree nodes
+    has_apple = HasApple(name="Has apple")
+    eat_apple = EatApple(name="Eat apple")
+    sequence_1 = py_trees.composites.Sequence(name="Sequence 1", memory=True)
+    sequence_1.add_children([has_apple, eat_apple])
 
-has_pear = HasPear(name="Has pear")
-eat_pear = EatPear(name="Eat pear")
-sequence_2 = py_trees.composites.Sequence(name="Sequence 2", memory=True)
-sequence_2.add_children([has_pear, eat_pear])
+    has_pear = HasPear(name="Has pear")
+    eat_pear = EatPear(name="Eat pear")
+    sequence_2 = py_trees.composites.Sequence(name="Sequence 2", memory=True)
+    sequence_2.add_children([has_pear, eat_pear])
 
-root = py_trees.composites.Selector(name="Selector", memory=True)
-root.add_children([sequence_1, sequence_2])
+    root = py_trees.composites.Selector(name="Selector", memory=True)
+    root.add_children([sequence_1, sequence_2])
 
-# Create the behavior tree
-behavior_tree = py_trees.trees.BehaviourTree(root)
+    # Create the behavior tree
+    behavior_tree = py_trees.trees.BehaviourTree(root)
 
-# Execute the behavior tree
-py_trees.logging.level = py_trees.logging.Level.DEBUG
-for i in range(1, 4):
-    print("\n------------------ Tick {0} ------------------".format(i))
-    behavior_tree.tick()
+    # Execute the behavior tree
+    py_trees.logging.level = py_trees.logging.Level.DEBUG
+    for i in range(1, 4):
+        print("\n------------------ Tick {0} ------------------".format(i))
+        behavior_tree.tick()
+
+
+# Runs only when you start this file directly (python 01_first_btree.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

@@ -71,5 +71,7 @@ def main():
         except ValueError:
             print("Invalid input. Please enter a number.")
 
+# Runs only when you start this file directly (python 04_prompt_engineering.py),
+# not when another file imports it.
 if __name__ == "__main__":
     main()

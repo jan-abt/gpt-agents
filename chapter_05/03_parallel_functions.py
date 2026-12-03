@@ -30,11 +30,11 @@ def recommend(topic, rating="good"):
 
 def run_conversation():
     # Step 1: send the conversation and available functions to the model
-    user = """Can you please make recommendations for the following:
+    content = """Can you please make recommendations for the following:
     1. Time travel movies
     2. Recipes
     3. Gifts"""
-    messages = [{"role": "user", "content": user}]
+    messages = [{"role": "user", "content": content}]
     tools = [
         {
             "type": "function",
@@ -98,4 +98,12 @@ def run_conversation():
         )  # get a new response from the model where it can see the function response
         return second_response.choices[0].message.content
 
-print(run_conversation())
+def main():
+    """Run the conversation and print the final answer."""
+    print(run_conversation())
+
+
+# Runs only when you start this file directly (python 03_parallel_functions.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

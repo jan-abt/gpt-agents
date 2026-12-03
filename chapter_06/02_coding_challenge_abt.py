@@ -311,5 +311,7 @@ def main() -> None:
           else "✗ not solved after 3 attempts")
 
 
+# Runs only when you start this file directly (python 02_coding_challenge_abt.py),
+# not when another file imports it.
 if __name__ == "__main__":
     main()

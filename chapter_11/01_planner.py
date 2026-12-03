@@ -284,5 +284,7 @@ def main() -> None:
     print(f"\n✓ Done.\n{answer}")
 
 
+# Runs only when you start this file directly (python 01_planner.py),
+# not when another file imports it.
 if __name__ == "__main__":
     main()

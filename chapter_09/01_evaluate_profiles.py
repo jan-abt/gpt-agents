@@ -165,5 +165,7 @@ def main() -> None:
               + f"{mean(per_criterion):>9.2f}{len(items):>7}")
 
 
+# Runs only when you start this file directly (python 01_evaluate_profiles.py),
+# not when another file imports it.
 if __name__ == "__main__":
     main()

@@ -18,5 +18,13 @@ user_proxy = UserProxyAgent(
     is_termination_msg=lambda x: x.get("content", "").rstrip().endswith("TERMINATE"),
 )
 
-# Start the conversation.
-user_proxy.initiate_chat(assistant, message="write a snake game using Pygame?")
+def main():
+    """Start the chat between you (the user proxy) and the assistant."""
+    # Start the conversation.
+    user_proxy.initiate_chat(assistant, message="write a snake game using Pygame?")
+
+
+# Runs only when you start this file directly (python 01_autogen_start.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

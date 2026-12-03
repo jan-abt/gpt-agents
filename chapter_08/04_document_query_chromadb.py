@@ -32,22 +32,7 @@ documents = [
     "The dog is lazy but the brown fox is quick!"
 ]
 
-# Generate embeddings for each document
-embeddings = [get_embedding(doc) for doc in documents]
-ids = [f"id{i}" for i in range(len(documents))]
-
-#create chroma database client
-chroma_client = chromadb.Client()
-#create a collection
-collection = chroma_client.create_collection(name="documents")
-
-collection.add(
-    embeddings=embeddings,
-    documents=documents,    
-    ids=ids
-)
-
-def query_chromadb(query, top_n=2):
+def query_chromadb(collection, query, top_n=2):
     """Returns the text of the top 2 results from the ChromaDB collection
     """    
     query_embedding = get_embedding(query)
@@ -59,16 +44,39 @@ def query_chromadb(query, top_n=2):
             zip(results['ids'][0], results['distances'][0], results['documents'][0])]
         
 
-# Input Loop for Search Queries
-while True:
-    query = input("Enter a search query (or 'exit' to stop): ")
-    if query.lower() == 'exit':
-        break
-    top_n = int(input("How many top matches do you want to see? "))
-    search_results = query_chromadb(query, top_n)
-    
-    print("Top Matched Documents:")
-    for id, score, text in search_results:
-        print(f"ID:{id} TEXT: {text} DISTANCE: {round(score, 2)}")
+def main():
+    """Embed the documents into Chroma, then answer search queries until 'exit'."""
+    # Generate embeddings for each document
+    embeddings = [get_embedding(doc) for doc in documents]
+    ids = [f"id{i}" for i in range(len(documents))]
 
-    print("\n")
+    #create chroma database client
+    chroma_client = chromadb.Client()
+    #create a collection
+    collection = chroma_client.create_collection(name="documents")
+
+    collection.add(
+        embeddings=embeddings,
+        documents=documents,    
+        ids=ids
+    )
+
+    # Input Loop for Search Queries
+    while True:
+        query = input("Enter a search query (or 'exit' to stop): ")
+        if query.lower() == 'exit':
+            break
+        top_n = int(input("How many top matches do you want to see? "))
+        search_results = query_chromadb(collection, query, top_n)
+    
+        print("Top Matched Documents:")
+        for id, score, text in search_results:
+            print(f"ID:{id} TEXT: {text} DISTANCE: {round(score, 2)}")
+
+        print("\n")
+
+
+# Runs only when you start this file directly (python 04_document_query_chromadb.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

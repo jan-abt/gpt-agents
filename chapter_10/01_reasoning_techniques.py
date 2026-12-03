@@ -205,5 +205,7 @@ def main() -> None:
         print(f"{name:<18}{solved[name]:>5}/{len(problems)}{CALLS[name]:>11}{seconds[name]:>9.0f}")
 
 
+# Runs only when you start this file directly (python 01_reasoning_techniques.py),
+# not when another file imports it.
 if __name__ == "__main__":
     main()

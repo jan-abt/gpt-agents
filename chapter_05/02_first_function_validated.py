@@ -242,6 +242,13 @@ def test_loop():
         print(f"  => {recommend(**args)}\n" if args else "  => gave up: ask the user what they meant\n")
 
 
-if __name__ == "__main__":
+def main():
+    """Test the checks on known cases, then run the whole loop."""
     test_checks()
     test_loop()
+
+
+# Runs only when you start this file directly (python 02_first_function_validated.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()

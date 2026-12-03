@@ -228,8 +228,15 @@ QUESTION = (
     "Show that last one as a bar chart saved as titles_added_per_year.png."
 )
 
-if __name__ == "__main__":
+def main():
+    """Start the chat with Data Scout; delete the step files afterwards."""
     try:
         user_proxy.initiate_chat(data_scout, message=QUESTION)
     finally:  # also after `exit` or Ctrl+C
         remove_code_files()
+
+
+# Runs only when you start this file directly (python 05_data_scout.py),
+# not when another file imports it.
+if __name__ == "__main__":
+    main()
