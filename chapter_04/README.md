@@ -41,7 +41,12 @@ your machine:** read it before pressing Enter.
    options in order: ask you → nested chat → run code, using the first that
    replies.
 3. **`autogen_coding_critic_cache.py`**: the same, cached in `.cache/42`; run
-   it twice. Change `cache_seed` for a fresh answer.
+   it twice. Change `cache_seed` for a fresh answer. AG2 keys each LLM call on
+   the **exact** request (all messages, model, settings): an identical request
+   gets the stored answer, anything different goes to the LLM. Good for
+   re-running, debugging and demos; rarely a hit in ongoing conversations,
+   and it freezes answers, wrong ones included. The notes above
+   `Cache.disk(...)` in the script explain it in full.
 4. **`autogen_coding_group.py`**: a group chat; watch the order in which the
    manager picks speakers. (Set to `human_input_mode="ALWAYS"` here; the book
    uses `"NEVER"`, which runs code unasked for up to 20 rounds.)
