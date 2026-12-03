@@ -34,8 +34,12 @@ your machine:** read it before pressing Enter.
    runs the code in the last message, **text** sends feedback, **`exit`**
    stops. If the model's reply has no ` ```python ` block, Enter sends an empty
    message (we saw Llama answer "your input was incomplete").
-2. **`autogen_coding_critic.py`**: after the Engineer answers, a nested chat
-   with the **Reviewer** runs automatically, listing issues.
+2. **`autogen_coding_critic.py`**: after the Engineer answers, you're asked
+   first. Text goes to the Engineer as feedback; **Enter starts the nested chat
+   with the Reviewer** (it doesn't run the code here), and the Reviewer's list of
+   issues is sent to the Engineer, which revises. The user proxy tries its reply
+   options in order: ask you → nested chat → run code, using the first that
+   replies.
 3. **`autogen_coding_critic_cache.py`**: the same, cached in `.cache/42`; run
    it twice. Change `cache_seed` for a fresh answer.
 4. **`autogen_coding_group.py`**: a group chat; watch the order in which the
