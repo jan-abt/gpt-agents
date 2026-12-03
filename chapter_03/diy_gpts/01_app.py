@@ -13,7 +13,7 @@ Stage 4, memory: facts about you are extracted from each exchange, stored,
 and recalled in later chats, by every GPT (see memory.py).
 
 Run it from the repo root with:
-    .venv/bin/streamlit run chapter_03/diy_gpts/app.py
+    .venv/bin/streamlit run chapter_03/diy_gpts/01_app.py
 """
 import os
 from pathlib import Path

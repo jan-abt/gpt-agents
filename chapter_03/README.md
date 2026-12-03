@@ -11,8 +11,8 @@ the app in detail; this page is the walkthrough.
 
 | Book section | ChatGPT feature | DIY GPTs |
 |---|---|---|
-| 3.1 GPTs in ChatGPT (p. 40) | instructions = the system message | stage 1, `app.py` |
-| 3.2 Data Scout (p. 44) | code interpreter on a CSV | not built (chapter 4 runs generated code) |
+| 3.1 GPTs in ChatGPT (p. 40) | instructions = the system message | stage 1, `01_app.py` |
+| 3.2 Data Scout (p. 44) | code interpreter on a CSV | built with chapter 4's AutoGen: `chapter_04/05_data_scout.py` |
 | 3.3 Custom actions (p. 49–56) | a web API described by its OpenAPI spec | stage 3, `actions.py` (chapter 5's technique) |
 | 3.4 Knowledge (p. 56–62) | uploaded files, searched per question | stage 2, `knowledge.py` (chapter 8 adds embeddings) |
 | 3.5 Publishing (p. 62) | the GPT Store | our GitHub fork |
@@ -24,14 +24,14 @@ in the app.
 ## Walkthrough (stage 1: instructions + chat)
 
 ```bash
-streamlit run chapter_03/diy_gpts/app.py
+streamlit run chapter_03/diy_gpts/01_app.py
 ```
 (In IntelliJ: a Python run configuration with module `streamlit`, parameters
-`run app.py`, working directory `chapter_03/diy_gpts`.)
+`run 01_app.py`, working directory `chapter_03/diy_gpts`.)
 
 1. Pick **Culinary Companion**, open **Instructions (system message)**, and ask
    for a recipe. The instructions are all the GPT "is".
-2. Read `app.py`, TODOs 1–3: load the instructions, build `messages` (system
+2. Read `01_app.py`, TODOs 1–3: load the instructions, build `messages` (system
    message + history), save each reply to the history. Without TODO 3 the
    assistant forgets what it said.
 3. Note what a text model can't do: the instructions say "always create an

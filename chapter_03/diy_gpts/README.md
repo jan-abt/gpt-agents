@@ -21,10 +21,10 @@ you. Here you write it, so you can see exactly what is sent to the model.
 
 | Chapter 3 exercise (in ChatGPT) | DIY version | Status |
 |---|---|---|
-| 1. Culinary Companion with custom rules | Stage 1: instructions + chat (`app.py`) | ✅ done |
+| 1. Culinary Companion with custom rules | Stage 1: instructions + chat (`01_app.py`) | ✅ done |
 | 4. Knowledge assistant from uploaded files | Stage 2: Calculus Made Easy with retrieval (`knowledge.py`) | ✅ done (keywords, and embeddings since chapter 8) |
-| 3. Custom action with FastAPI + ngrok | Stage 3: Task Organizer calls `../daily_tasks_api.py` through function calling (`actions.py`; local, no ngrok needed) | in progress |
-| 2. Data analysis with the code interpreter | (not built: chapter 4 covers running generated code) | optional |
+| 3. Custom action with FastAPI + ngrok | Stage 3: Task Organizer calls `../daily_tasks_api.py` through function calling (`actions.py`; local, no ngrok needed) | ✅ done (chapter 5) |
+| 2. Data analysis with the code interpreter | Data Scout with AutoGen: `chapter_04/05_data_scout.py` (runs the generated pandas code) | ✅ done (chapter 4) |
 | 5. Publish to the GPT Store | not possible; the code is on GitHub instead | — |
 
 What a small local model can't do, compared with ChatGPT:
@@ -61,7 +61,7 @@ chapter 7.
 
 ## Run it
 
-A Streamlit app must be started with `streamlit run`, not `python app.py`.
+A Streamlit app must be started with `streamlit run`, not `python 01_app.py`.
 Run as a plain script, nothing appears in the browser and the console fills up
 with `missing ScriptRunContext ... bare mode` warnings.
 
@@ -69,7 +69,7 @@ with `missing ScriptRunContext ... bare mode` warnings.
 
 From the repo root:
 ```bash
-streamlit run chapter_03/diy_gpts/app.py
+streamlit run chapter_03/diy_gpts/01_app.py
 ```
 The app opens at <http://localhost:8501>. Stop it with `Ctrl+C`.
 
@@ -82,18 +82,18 @@ Create the run configuration once: **Run → Edit Configurations… → + → Py
 | Name | `DIY GPTs` |
 | Interpreter | Use specified interpreter: `<repo>/.venv` |
 | `script` / `module` dropdown | switch to **module** and enter `streamlit` |
-| Script parameters | `run app.py` |
+| Script parameters | `run 01_app.py` |
 | Working directory | `<repo>/chapter_03/diy_gpts` |
 
 Click **OK**, select the configuration next to the ▶ button and run it. The Run
 panel prints `Local URL: http://localhost:8501`. The command line at its top
-should end in `-m streamlit run app.py`. Stop the server with the red ■.
+should end in `-m streamlit run 01_app.py`. Stop the server with the red ■.
 
 If a field is missing in the dialog, look under **Modify options**.
 
 ## Working on the code
 
-Streamlit notices when `app.py` is saved. Click **Rerun** at the top right of
+Streamlit notices when `01_app.py` is saved. Click **Rerun** at the top right of
 the page (or press `R`) to load the change. You don't need to restart the
 server.
 

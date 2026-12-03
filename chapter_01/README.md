@@ -35,5 +35,5 @@ they all use the same few mechanisms you'll build by hand here.
 
 ## Discussion before chapter 2
 - Which component would you need first for a useful assistant of your own?
-- Look at `chapter_03/diy_gpts/app.py`: it combines four of the six
+- Look at `chapter_03/diy_gpts/01_app.py`: it combines four of the six
   components in one small app.
