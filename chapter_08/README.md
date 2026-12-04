@@ -29,8 +29,8 @@ The embedding model must be loaded (`./start_lmstudio.sh` does that). Each scrip
 ```bash
 (cd chapter_08 && python 02_document_vector_database.py)
 ```
-1. **`01_document_vector_similarity.py`**: TF-IDF similarity of 8 sentences as a
-   heatmap (opens in the browser).
+1. **`01_document_vector_similarity.py`**: TF-IDF similarity of one chosen
+   sentence to all 8, as a bar chart (opens in the browser).
 2. **`02_document_vector_database.py`**: TF-IDF search. Try "blue sky", then
    "something to eat in the morning": it returns fox sentences (they share only
    "the").
@@ -46,6 +46,13 @@ The embedding model must be loaded (`./start_lmstudio.sh` does that). Each scrip
    Companion "I'm vegetarian and love spicy food", start a **New chat**, ask
    "What should I cook tonight?". The sidebar lists the memories, with
    **Forget everything**.
+7. **Compressing the excerpts** (our addition, `knowledge.py` TODO 44; the
+   book does it with LangChain's contextual compression): switch on
+   **Compress excerpts** in the sidebar. After the search, one LLM call per
+   excerpt keeps only the sentences related to the question; code then drops
+   any sentence that isn't word for word in the book. The Knowledge panel
+   shows the words before and after. (Section 8.7's *memory* compression,
+   summarising clusters of stored facts, is a different thing.)
 
 ## What we found
 | Question | Keywords | Embeddings |
@@ -58,10 +65,27 @@ ones 0.37–0.44; the floor `RELEVANT = 0.48` sits between them. A question and
 a fact are worded differently, which is why the book's 8.6.2 has an LLM
 rephrase questions first.
 
+Compression with Qwen (3 excerpts per question):
+
+| Question | Before | After |
+|---|---|---|
+| dx in Calculus Made Easy | 600 words | 52 (kept "a bit of" and "differentials") |
+| A Bad Day for Sales | 627 | 244 (Robie the sales robot) |
+| Second Variety | 621 | 96 |
+| "How do I bake bread?" (off-topic) | 600 | 0 |
+
+It costs one LLM call per excerpt (10-50 s per question on a CPU). Two
+first versions dropped everything: with the question before the 200-word
+excerpt and NONE offered as an easy answer, Qwen said NONE even to the
+excerpt defining dx (chapter 2: small models weigh the end of the message
+most); and without the book's title in the excerpt, it couldn't link
+"Robie" to "the robot in A Bad Day for Sales".
+
 ## Setup notes
 `pip install scikit-learn plotly chromadb` (about 142 MB).
 `chapter_08/.env` (gitignored) adds
 `EMBEDDING_MODEL=text-embedding-nomic-embed-text-v1.5`; the two embedding
-scripts read it and `OPENAI_BASE_URL`. Not runnable on Python 3.14: the
-`langChain_*.py` scripts (removed LangChain imports) and `SK_semantic_*.py`
-(Semantic Kernel).
+scripts read it and `OPENAI_BASE_URL`. The book's `langChain_*.py` and
+`SK_semantic_*.py` listings (LangChain 0.1 and an old Semantic Kernel, neither
+installs on Python 3.14) were removed: DIY GPTs' `knowledge.py` (chunking,
+search, compression) and `memory.py` cover the same ideas.

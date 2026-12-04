@@ -76,6 +76,12 @@ with st.sidebar:
         help="Keywords: count matching words (TODO 5). Embeddings: compare meaning "
              "with the local embedding model (TODOs 17-19).",
     )
+    # Chapter 8 extra: keep only the sentences of each excerpt that fit the question.
+    compress_excerpts = st.toggle(
+        "Compress excerpts", value=False, disabled=not use_knowledge,
+        help="One extra LLM call per excerpt keeps only the sentences related to the "
+             "question (TODO 44). Less text for the model, but slower.",
+    )
     gpt_has_actions = actions.has_actions(names[choice])
     use_actions = st.toggle(
         "Use actions",
@@ -146,9 +152,14 @@ if user_text := st.chat_input("Ask your assistant..."):
                 found = knowledge.semantic_search(client, [chunks[i] for i in rows], vectors[rows], user_text)
             else:
                 found = knowledge.search(knowledge.chunks_of_named_book(chunks, user_text), user_text)
+            how = search_method.lower()
+            if compress_excerpts and found:
+                words_before = sum(len(c.split()) for c in found)
+                with st.spinner(f"Compressing {len(found)} excerpts..."):
+                    found = knowledge.compress(client, MODEL, user_text, found)
+                how += f", compressed {words_before} → {sum(len(c.split()) for c in found)} words"
             turn_prompt = knowledge.add_knowledge(system_prompt, found)
-            with st.expander(f"Knowledge: {len(found)} excerpts from {knowledge_source.name} "
-                             f"({search_method.lower()})"):
+            with st.expander(f"Knowledge: {len(found)} excerpts from {knowledge_source.name} ({how})"):
                 for i, chunk in enumerate(found, 1):
                     st.caption(f"Excerpt {i}")
                     st.text(chunk)

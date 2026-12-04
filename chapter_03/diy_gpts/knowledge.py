@@ -271,3 +271,74 @@ def semantic_search(client, chunks: list[str], vectors: np.ndarray, question: st
     scores = normalised @ q                      # one cosine similarity per chunk
     best = np.argsort(scores)[::-1][:k]          # indices of the k highest scores
     return [chunks[i] for i in best]
+
+
+# ===========================================================================
+# Chapter 8 extra: compressing the excerpts
+# (book: section 8.4-8.5, the LangChain "contextual compression" retriever)
+#
+# A search returns whole chunks of 200 words, and usually only a sentence or
+# two of each answers the question. The rest costs context space and can
+# distract a small model. Compression asks the LLM, once per chunk, to keep only
+# the sentences that help answer the question - and drops a chunk entirely if
+# none do.
+#
+# Not to be confused with section 8.7's memory compression (clustering stored
+# facts and summarising each cluster).
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# TODO 44: keep only the sentences of each chunk that help answer the question.
+#
+# For each chunk:
+#   - ask the LLM (COMPRESS_ROLE as the system message, temperature 0) with
+#     the question and the chunk; it replies with the helpful sentences copied
+#     word for word, or NONE
+#   - CHECK the reply in code: split it into sentences and keep only those that
+#     really occur in the chunk (compare with whitespace normalised). An LLM
+#     asked to copy may still paraphrase or invent - and an invented sentence
+#     in the knowledge would be worse than no compression at all.
+#   - if nothing survives, drop the chunk; otherwise keep its label (the
+#     'From "Title" by Author: ' prefix of a book chunk) in front of the
+#     kept sentences. Send the label to the LLM too: without it, Qwen
+#     couldn't tell that an excerpt about "Robie" answers a question about
+#     "the robot in A Bad Day for Sales", and dropped every chunk.
+# Return the compressed chunks (possibly fewer than given, possibly none).
+#
+# Hints: re.split(r"(?<=[.!?])\s+", text) splits text into sentences;
+# " ".join(text.split()) normalises whitespace.
+# ---------------------------------------------------------------------------
+COMPRESS_ROLE = (
+    "You extract sentences. You get an excerpt from a document and a question. "
+    "Copy every sentence from the excerpt that is related to the question, word for word, "
+    "without changing them and without adding anything. Include a sentence if in doubt. "
+    "Only if the excerpt is about something else entirely, reply with exactly: NONE"
+)
+# (A first version said "copy the sentences that help answer the question ... if no
+# sentence helps, reply NONE", with the question before the excerpt. Qwen then
+# answered NONE even for the excerpt that defines dx: NONE was too easy a way out,
+# and the question was 200 words back. Chapter 2: small models weigh the end of the
+# message most - so the question now comes last, and NONE is the exception.)
+
+
+def compress(client, model: str, question: str, chunks: list[str]) -> list[str]:
+    compressed = []
+    for chunk in chunks:
+        label, body = "", chunk
+        if (m := re.match(r'(From "[^"]+"(?: by [^:]+)?: )', chunk)):   # a book chunk's label
+            label, body = m.group(1), chunk[m.end():]
+        reply = client.chat.completions.create(
+            model=model,
+            temperature=0,
+            max_tokens=300,
+            messages=[{"role": "system", "content": COMPRESS_ROLE},
+                      {"role": "user", "content": f"Excerpt:\n{chunk}\n\nQuestion: {question}"}],
+        ).choices[0].message.content or ""
+        if reply.strip().upper().startswith("NONE"):
+            continue
+        source = " ".join(body.split())
+        kept = [s for s in re.split(r"(?<=[.!?])\s+", reply.strip())
+                if len(" ".join(s.split())) > 10 and " ".join(s.split()) in source]
+        if kept:
+            compressed.append(label + " ".join(kept))
+    return compressed

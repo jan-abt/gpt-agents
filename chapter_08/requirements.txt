@@ -3,5 +3,3 @@ plotly
 openai
 python-dotenv
 chromadb
-langchain
-unstructured

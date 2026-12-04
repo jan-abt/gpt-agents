@@ -22,7 +22,7 @@ you. Here you write it, so you can see exactly what is sent to the model.
 | Chapter 3 exercise (in ChatGPT) | DIY version | Status |
 |---|---|---|
 | 1. Culinary Companion with custom rules | Stage 1: instructions + chat (`01_app.py`) | ✅ done |
-| 4. Knowledge assistant from uploaded files | Stage 2: Calculus Made Easy with retrieval (`knowledge.py`) | ✅ done (keywords, and embeddings since chapter 8) |
+| 4. Knowledge assistant from uploaded files | Stage 2: Calculus Made Easy with retrieval (`knowledge.py`) | ✅ done (keywords; embeddings and compression since chapter 8) |
 | 3. Custom action with FastAPI + ngrok | Stage 3: Task Organizer calls `shared/daily_tasks_api.py` through function calling (`actions.py`; local, no ngrok needed) | ✅ done (chapter 5) |
 | 2. Data analysis with the code interpreter | Data Scout with AutoGen: `chapter_04/05_data_scout.py` (runs the generated pandas code) | ✅ done (chapter 4) |
 | 5. Publish to the GPT Store | not possible; the code is on GitHub instead | — |
