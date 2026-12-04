@@ -49,8 +49,10 @@ structure (steps, fallbacks, retries), and its nodes can be LLM calls: an
            --> Judge     (action)        TODO 14: LLM reviews and fixes it
            --> Verifier  (condition)     TODO 15: runs the book's 6 tests
    ```
-   The puzzle ("Plant the Grass") is a flood fill: `x` rock, `o` dirt, `+`
-   grass; grow from `(x, y)` = (row, column) up/down/left/right through dirt.
+   The puzzle ("Plant the Grass") is a flood fill: `R` rock, `E` earth, `G`
+   grass; grow from `(x, y)` = (row, column) up/down/left/right through
+   earth. (The book uses `x`, `o`, `+`; with `R` for rock, `x` only means the
+   row.)
    The **Verifier shows the code and asks before running it** (separate
    process, temporary folder, 10-second limit). Watch the tree printout after
    each tick, and the blackboard keys (`solution`, `judged`, `feedback`).

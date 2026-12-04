@@ -53,52 +53,54 @@ ASK_BEFORE_RUNNING = "--yes" not in sys.argv
 # ---------------------------------------------------------------------------
 # The challenge (listing 6.5) and its tests (listing 6.6), from Edabit.
 # (The book's example is missing two commas between the grid rows; fixed here.)
+# The book uses x (rock), o (dirt) and + (grass); here R, E (earth) and G, so
+# that x only means the row coordinate, as in simulate_grass(g, x, y).
 # ---------------------------------------------------------------------------
 CHALLENGE = """Plant the Grass
 
 You will be given a matrix representing a field g and two numbers x, y coordinate.
 There are three types of possible characters in the matrix:
-  x representing a rock.
-  o representing a dirt space.
-  + representing a grassed space.
+  R representing a rock.
+  E representing an earth space.
+  G representing a grassed space.
 You have to simulate grass growing from the position (x, y).
 Grass can grow in all four directions (up, left, right, down).
-Grass can only grow on dirt spaces and can't go past rocks.
+Grass can only grow on earth spaces and can't go past rocks.
 Return the simulated matrix.
 
 Example:
 simulate_grass([
-  "xxxxxxx",
-  "xooooox",
-  "xxxxoox",
-  "xoooxxx",
-  "xxxxxxx"
+  "RRRRRRR",
+  "REEEEER",
+  "RRRREER",
+  "REEERRR",
+  "RRRRRRR"
 ], 1, 1) -> [
-  "xxxxxxx",
-  "x+++++x",
-  "xxxx++x",
-  "xoooxxx",
-  "xxxxxxx"
+  "RRRRRRR",
+  "RGGGGGR",
+  "RRRRGGR",
+  "REEERRR",
+  "RRRRRRR"
 ]
 
 Notes: there will always be rocks on the perimeter. x is the row, y is the column.
 Write a Python function simulate_grass(g, x, y) that returns the new matrix as a list of strings."""
 
 TESTS = [  # (grid, x, y, expected)
-    (["xxxxxxx", "xooooox", "xxxxoox", "xoooxxx", "xxxxxxx"], 1, 1,
-     ["xxxxxxx", "x+++++x", "xxxx++x", "xoooxxx", "xxxxxxx"]),
-    (["xxxxxxx", "xoxooox", "xxoooox", "xooxxxx", "xoxooox", "xoxooox", "xxxxxxx"], 2, 3,
-     ["xxxxxxx", "xox+++x", "xx++++x", "x++xxxx", "x+xooox", "x+xooox", "xxxxxxx"]),
-    (["xxxxxx", "xoxoox", "xxooox", "xoooox", "xoooox", "xxxxxx"], 1, 1,
-     ["xxxxxx", "x+xoox", "xxooox", "xoooox", "xoooox", "xxxxxx"]),
-    (["xxxxx", "xooox", "xooox", "xooox", "xxxxx"], 1, 1,
-     ["xxxxx", "x+++x", "x+++x", "x+++x", "xxxxx"]),
-    (["xxxxxx", "xxxxox", "xxooox", "xoooxx", "xooxxx", "xooxxx", "xxooox", "xxxoxx", "xxxxxx"], 4, 1,
-     ["xxxxxx", "xxxx+x", "xx+++x", "x+++xx", "x++xxx", "x++xxx", "xx+++x", "xxx+xx", "xxxxxx"]),
-    (["xxxxxxxxxxx", "xoxooooooox", "xoxoxxxxxox", "xoxoxoooxox", "xoxoxoxoxox", "xoxoxoxoxox",
-      "xoxoxxxoxox", "xoxoooooxox", "xoxxxxxxxox", "xooooooooox", "xxxxxxxxxxx"], 1, 1,
-     ["xxxxxxxxxxx", "x+x+++++++x", "x+x+xxxxx+x", "x+x+x+++x+x", "x+x+x+x+x+x", "x+x+x+x+x+x",
-      "x+x+xxx+x+x", "x+x+++++x+x", "x+xxxxxxx+x", "x+++++++++x", "xxxxxxxxxxx"]),
+    (["RRRRRRR", "REEEEER", "RRRREER", "REEERRR", "RRRRRRR"], 1, 1,
+     ["RRRRRRR", "RGGGGGR", "RRRRGGR", "REEERRR", "RRRRRRR"]),
+    (["RRRRRRR", "REREEER", "RREEEER", "REERRRR", "REREEER", "REREEER", "RRRRRRR"], 2, 3,
+     ["RRRRRRR", "RERGGGR", "RRGGGGR", "RGGRRRR", "RGREEER", "RGREEER", "RRRRRRR"]),
+    (["RRRRRR", "REREER", "RREEER", "REEEER", "REEEER", "RRRRRR"], 1, 1,
+     ["RRRRRR", "RGREER", "RREEER", "REEEER", "REEEER", "RRRRRR"]),
+    (["RRRRR", "REEER", "REEER", "REEER", "RRRRR"], 1, 1,
+     ["RRRRR", "RGGGR", "RGGGR", "RGGGR", "RRRRR"]),
+    (["RRRRRR", "RRRRER", "RREEER", "REEERR", "REERRR", "REERRR", "RREEER", "RRRERR", "RRRRRR"], 4, 1,
+     ["RRRRRR", "RRRRGR", "RRGGGR", "RGGGRR", "RGGRRR", "RGGRRR", "RRGGGR", "RRRGRR", "RRRRRR"]),
+    (["RRRRRRRRRRR", "REREEEEEEER", "RERERRRRRER", "REREREEERER", "RERERERERER", "RERERERERER",
+      "RERERRRERER", "REREEEEERER", "RERRRRRRRER", "REEEEEEEEER", "RRRRRRRRRRR"], 1, 1,
+     ["RRRRRRRRRRR", "RGRGGGGGGGR", "RGRGRRRRRGR", "RGRGRGGGRGR", "RGRGRGRGRGR", "RGRGRGRGRGR",
+      "RGRGRRRGRGR", "RGRGGGGGRGR", "RGRRRRRRRGR", "RGGGGGGGGGR", "RRRRRRRRRRR"]),
 ]
 
 
