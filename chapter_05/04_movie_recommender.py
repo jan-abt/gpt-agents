@@ -2,9 +2,9 @@
 Section 5.4 without Semantic Kernel: native + semantic functions in plain Python.
 
 Book: chapter 5, section 5.4 "Synergizing semantic and native functions"
-  5.4.1 Creating and registering a semantic skill/plugin   p. 111  (SK_first_skill.py)
-  5.4.2 Applying native functions                          p. 115  (SK_native_functions.py)
-  5.4.3 Embedding native functions within semantic ones    p. 117  (SK_semantic_native_functions.py)
+  5.4.1 Creating and registering a semantic skill/plugin   p. 111  (the book's SK_first_skill.py)
+  5.4.2 Applying native functions                          p. 115  (the book's SK_native_functions.py)
+  5.4.3 Embedding native functions within semantic ones    p. 117  (the book's SK_semantic_native_functions.py)
 
 The book's scripts need an old Semantic Kernel (SK) API that no longer exists
 and doesn't install on Python 3.14. But SK is only a convenience layer over

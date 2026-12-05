@@ -88,5 +88,11 @@ nothing shows that recipes and gifts weren't looked up.
 
 ## Setup notes
 `chapter_05/.env` (gitignored) sets the model; use `qwen2.5-7b-instruct` for
-tool calls. The `SK_*.py` scripts need an old Semantic Kernel API that doesn't
-install on Python 3.14; `test_tmdb_service.py` needs a TMDB API key.
+tool calls. Packages: `openai`, `python-dotenv`.
+
+The book's Semantic Kernel scripts (`SK_*.py`, `SK_console_app/`) and its TMDb
+movie-service plugin (5.5) were removed: SK's 2024 API doesn't install on
+Python 3.14, and the TMDb plugin had an API key written into the code.
+`04_movie_recommender.py` rebuilds 5.4 in plain Python (it uses
+`plugins/Recommender/Recommend_Movies/`), and DIY GPTs' Task Organizer is
+5.5's semantic service layer in front of a different API.
