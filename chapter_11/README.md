@@ -49,12 +49,14 @@ Improvements worth trying: validate plans before running them (steps 1–2 ran
 twice), use examples with the real functions, and make the final report say
 what couldn't be done.
 
-## About the other files here
-The book's planner lives in Nexus (`basic_nexus_planner.py`); the files in
-this folder (`assistants_api*.py`, `gradio_*.py`, `streamlit_*assistants*.py`,
-`webcam.py`, …) are the author's OpenAI Assistants API and Gradio experiments
-and need OpenAI.
+## About the book's other files
+The book's planner lives in Nexus (`basic_nexus_planner.py`, not in this
+repo). This folder also held the author's OpenAI Assistants API and Gradio
+experiments (`assistants_api*.py`, `gradio_*.py`, `streamlit_*assistants*.py`,
+`webcam.py`, scratch files); they need OpenAI's paid Assistants API and were
+removed. They remain in the git history.
 
 ## Setup notes
 `chapter_11/.env` (gitignored) needs the chat model and `EMBEDDING_MODEL`, as in
-`chapter_08/.env`; load both models in LM Studio.
+`chapter_08/.env`; load both models in LM Studio. Packages: `openai`,
+`python-dotenv`, `numpy`, `pypdf` (the DIY GPTs modules it reuses).
