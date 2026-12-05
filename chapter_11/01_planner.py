@@ -235,8 +235,11 @@ def execute_plan(plan: list[dict]) -> dict:
         print(f"   {step['id']}: {step['function']}({json.dumps(step['args'])[:110]})", flush=True)
         try:
             if step["function"] == "for-each":
+                arg = args.get("arg")
+                if not isinstance(arg, str):   # a name like "topic" - a list can't be a dict key
+                    raise ValueError("for-each needs 'arg': the name of one argument, as text")
                 items = args["list"] if isinstance(args.get("list"), list) else [args.get("list")]
-                result = [call(args["function"], {args["arg"]: item}) for item in items]
+                result = [call(args["function"], {arg: item}) for item in items]
             else:
                 result = call(step["function"], args)
         except KeyError as e:
