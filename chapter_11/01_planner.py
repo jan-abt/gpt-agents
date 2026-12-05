@@ -238,7 +238,10 @@ def execute_plan(plan: list[dict]) -> dict:
                 arg = args.get("arg")
                 if not isinstance(arg, str):   # a name like "topic" - a list can't be a dict key
                     raise ValueError("for-each needs 'arg': the name of one argument, as text")
-                items = args["list"] if isinstance(args.get("list"), list) else [args.get("list")]
+                if isinstance(args.get("list"), list):
+                    items = args["list"]
+                else:
+                    items = [args.get("list")]   # a single item: a list of one
                 result = [call(args["function"], {arg: item}) for item in items]
             else:
                 result = call(step["function"], args)
