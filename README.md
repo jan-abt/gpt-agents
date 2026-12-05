@@ -24,7 +24,7 @@ page numbers, a hands-on walkthrough, and what we found with local models.
 | 10 | Reasoning | five techniques on problems with known answers | [chapter_10](chapter_10/README.md) |
 | 11 | Planning and feedback | a planner that replans from errors | [chapter_11](chapter_11/README.md) |
 
-Files several chapters use (the book's task API, the GPT instruction files,
+Files several chapters use (the DIY GPTs app, the book's task API, the GPT instruction files,
 the PDF, CSV and books) are in [shared](shared/README.md).
 
 The exercises are numbered **TODO 1–45** across the repo, each with its task

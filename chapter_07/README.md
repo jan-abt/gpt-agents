@@ -36,7 +36,7 @@ UI, agent profiles, actions, later knowledge and memory); the book's is
    (chapter 2); fluent isn't correct.
 3. Map Nexus onto DIY GPTs:
 
-   | Nexus | DIY GPTs (`chapter_03/diy_gpts`) |
+   | Nexus | DIY GPTs (`shared/diy_gpts`) |
    |---|---|
    | profile / persona | `shared/data/*_v1.txt` instruction files |
    | agent engine | the chat loop in `01_app.py` |

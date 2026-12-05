@@ -37,7 +37,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "chapter_03" / "diy_gpts"))   # reuse DIY GPTs' modules
+sys.path.insert(0, str(HERE.parent / "shared" / "diy_gpts"))       # reuse DIY GPTs' modules
 import actions     # noqa: E402  (DIY GPTs stage 3: the task API)
 import knowledge   # noqa: E402  (DIY GPTs stage 2 + chapter 8: embedding search)
 

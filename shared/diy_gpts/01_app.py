@@ -13,7 +13,7 @@ Stage 4, memory: facts about you are extracted from each exchange, stored,
 and recalled in later chats, by every GPT (see memory.py).
 
 Run it from the repo root with:
-    .venv/bin/streamlit run chapter_03/diy_gpts/01_app.py
+    .venv/bin/streamlit run shared/diy_gpts/01_app.py
 """
 import os
 from pathlib import Path
@@ -27,7 +27,7 @@ import knowledge
 import memory
 
 HERE = Path(__file__).resolve().parent
-INSTRUCTIONS_DIR = HERE.parent.parent / "shared" / "data"   # the book's GPT instruction files
+INSTRUCTIONS_DIR = HERE.parent / "data"                     # shared/data: the book's GPT instruction files
 
 load_dotenv(HERE / ".env")                       # diy_gpts/.env, same format as chapter_02/.env
 client = OpenAI()

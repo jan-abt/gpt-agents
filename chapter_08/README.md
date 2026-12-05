@@ -38,7 +38,7 @@ The embedding model must be loaded (`./start_lmstudio.sh` does that). Each scrip
    in 3D; the sky, breakfast and fox sentences form clusters.
 4. **`04_document_query_chromadb.py`**: embeddings in Chroma. "something to eat in
    the morning" now finds the **breakfast** sentence, with no word in common.
-5. **DIY GPTs stage 2 with embeddings** (`chapter_03/diy_gpts/knowledge.py`,
+5. **DIY GPTs stage 2 with embeddings** (`shared/diy_gpts/knowledge.py`,
    TODOs 17–19): pick **Calculus Made Easy**, switch **Search the book by**
    between Keywords and Embeddings, and ask "what does the little letter d in
    dx mean?". Open the **Knowledge** panel to see the excerpts.

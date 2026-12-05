@@ -45,12 +45,12 @@ chapter 7.
    this folder's packages into it (Streamlit for the UI, pypdf to read PDFs,
    numpy for the embedding search):
    ```bash
-   pip install -r chapter_03/diy_gpts/requirements.txt
+   pip install -r shared/diy_gpts/requirements.txt
    ```
 2. Create `.env` from the template and pick a provider by uncommenting its
    block:
    ```bash
-   cp chapter_02/.env.example chapter_03/diy_gpts/.env
+   cp chapter_02/.env.example shared/diy_gpts/.env
    ```
    `.env` is gitignored, so your API key stays local.
 3. If you use LM Studio, start its server and load the model first:
@@ -69,7 +69,7 @@ with `missing ScriptRunContext ... bare mode` warnings.
 
 From the repo root:
 ```bash
-streamlit run chapter_03/diy_gpts/01_app.py
+streamlit run shared/diy_gpts/01_app.py
 ```
 The app opens at <http://localhost:8501>. Stop it with `Ctrl+C`.
 
@@ -83,7 +83,7 @@ Create the run configuration once: **Run → Edit Configurations… → + → Py
 | Interpreter | Use specified interpreter: `<repo>/.venv` |
 | `script` / `module` dropdown | switch to **module** and enter `streamlit` |
 | Script parameters | `run 01_app.py` |
-| Working directory | `<repo>/chapter_03/diy_gpts` |
+| Working directory | `<repo>/shared/diy_gpts` |
 
 Click **OK**, select the configuration next to the ▶ button and run it. The Run
 panel prints `Local URL: http://localhost:8501`. The command line at its top

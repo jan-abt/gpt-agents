@@ -5,6 +5,7 @@ they live here instead of inside one chapter.
 
 | File | What it is | Used by |
 |---|---|---|
+| `diy_gpts/` | the DIY GPTs app (`01_app.py`) and its modules `knowledge.py`, `actions.py`, `memory.py` | built in chapters 3 (chat), 5 (actions) and 8 (knowledge, memory, compression); compared with Nexus in chapter 7; the planner (chapter 11) imports `actions` and `knowledge` |
 | `daily_tasks_api.py` | the book's task-list web API (FastAPI, section 3.3) | DIY GPTs stage 3, Task Organizer (chapter 5); <br>the planner (chapter 11) |
 | `data/*_v1.txt` | the book's GPT instructions (system messages) | the DIY GPTs app lists every one (chapter 3);<br> `data_scout_v1.txt` also chapter 4 |
 | `data/calculus_made_easy.pdf` | the knowledge file for the Calculus Made Easy GPT | DIY GPTs stage 2 (chapters 3, 8);<br> the planner (chapter 11) |
@@ -18,5 +19,5 @@ planner:
 ```
 Its interactive docs are at <http://localhost:8100/docs>.
 
-The DIY GPTs app itself stays in `chapter_03/diy_gpts/`: chapters 3, 5 and 8
-build it stage by stage, and chapter 11's planner reuses its modules.
+Packages for the task API: `pip install -r shared/requirements.txt`; the app has its
+own `diy_gpts/requirements.txt`.

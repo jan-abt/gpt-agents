@@ -2,10 +2,11 @@
 
 **In one sentence:** a custom GPT is instructions + optional knowledge +
 optional actions, wrapped in a chat; we rebuild ChatGPT's no-code GPT Builder
-in code as **DIY GPTs** (`diy_gpts/`).
+in code as **DIY GPTs** (`shared/diy_gpts/`, since chapters 3, 5, 7, 8 and
+11 all use it).
 
-The book builds everything in ChatGPT (paid). `diy_gpts/README.md` documents
-the app in detail; this page is the walkthrough.
+The book builds everything in ChatGPT (paid). `shared/diy_gpts/README.md`
+documents the app in detail; this page is the walkthrough.
 
 ## Key ideas
 
@@ -25,10 +26,10 @@ book's task API from section 3.3 is `shared/daily_tasks_api.py`.
 ## Walkthrough (stage 1: instructions + chat)
 
 ```bash
-streamlit run chapter_03/diy_gpts/01_app.py
+streamlit run shared/diy_gpts/01_app.py
 ```
 (In IntelliJ: a Python run configuration with module `streamlit`, parameters
-`run 01_app.py`, working directory `chapter_03/diy_gpts`.)
+`run 01_app.py`, working directory `shared/diy_gpts`.)
 
 1. Pick **Culinary Companion**, open **Instructions (system message)**, and ask
    for a recipe. The instructions are all the GPT "is".
@@ -45,5 +46,5 @@ Stages 2–4 are walked through with chapters 5 (actions) and 8 (knowledge,
 memory).
 
 ## Setup notes
-`diy_gpts/.env` (gitignored) holds the chat model and `EMBEDDING_MODEL`.
-Packages: `pip install -r chapter_03/diy_gpts/requirements.txt`.
+`shared/diy_gpts/.env` (gitignored) holds the chat model and `EMBEDDING_MODEL`.
+Packages: `pip install -r shared/diy_gpts/requirements.txt`.

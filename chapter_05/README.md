@@ -66,7 +66,7 @@ result back.
    ```bash
    (cd shared && uvicorn daily_tasks_api:app --port 8100)
    ```
-   Read `diy_gpts/actions.py` TODOs 7–9; the **Actions** panel shows each call
+   Read `shared/diy_gpts/actions.py` TODOs 7–9; the **Actions** panel shows each call
    and its result. Compare <http://localhost:8100/docs>, the OpenAPI spec
    ChatGPT would read.
 
