@@ -19,9 +19,10 @@ tells you what actually works.
 
 ## Walkthrough
 
-1. Skim the book's prompts in `prompt_flow/`: `zero-shot-cot-prompting/cot.jinja2`
-   ("Let's think step by step") and the three `prompt-chaining/*.jinja2`
-   templates.
+1. The book runs each technique as a Prompt Flow flow; those files needed
+   Prompt Flow (and Semantic Kernel for tree of thoughts) and were removed.
+   The script has the book's prompts written in, e.g. zero-shot CoT's
+   "Let's think step by step" and the three prompt-chaining steps.
 2. Run our comparison (four time-travel word problems with answers worked out
    by hand, checked by code):
    ```bash
@@ -54,9 +55,8 @@ self-consistency      3/4         12      589
 The book's problem files have no expected answers (an LLM judges whether
 answers "match"), and its worked example contains the 729 mistake. Results vary
 between runs (temperature); rerun to see how stable they are. Tree of thoughts
-isn't run: many calls per problem, too slow on a CPU. `q_agent.py` is a
-placeholder sketch the book doesn't use.
+isn't run: many calls per problem, too slow on a CPU.
 
 ## Setup notes
-Prompt Flow isn't installed (see chapter 9). `chapter_10/.env` (gitignored)
-sets the model.
+Prompt Flow isn't installed (see chapter 9); the script needs only `openai`
+and `python-dotenv`. `chapter_10/.env` (gitignored) sets the model.
