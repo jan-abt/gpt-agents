@@ -27,7 +27,7 @@ page numbers, a hands-on walkthrough, and what we found with local models.
 Files several chapters use (the book's task API, the GPT instruction files,
 the PDF, CSV and books) are in [shared](shared/README.md).
 
-The exercises are numbered **TODO 1–44** across the repo, each with its task
+The exercises are numbered **TODO 1–45** across the repo, each with its task
 description above the solution. In IntelliJ: **View → Tool Windows → TODO**
 (`Alt+6`).
 

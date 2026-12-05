@@ -23,17 +23,27 @@ decide.
 
 ## Walkthrough
 
-1. Look at the book's flow in `prompt_flow/recommender_with_grounding/`:
-   `recommend.jinja2` and `recommender_variant_1.jinja2` (two profiles),
-   `evaluate_recommendation.jinja2` (the rubric), `bulk_recommend.jsonl` (10
-   test requests), `flow.dag.yaml` (how the nodes connect).
-2. Run our plain-Python version, which uses those same files:
+1. Look at the book's prompts, copied from its Prompt Flow example into
+   `prompts/`: `variant_0.jinja2` and `variant_1.jinja2` (the two profiles),
+   `judge_rubric.jinja2` (the rubric), `test_requests.jsonl` (10 test
+   requests). The rest of the book's `prompt_flow/` folder (flow definitions,
+   its Python nodes, earlier versions of the flow) only runs inside Prompt
+   Flow and was removed; the script does the same in plain Python.
+2. Run our plain-Python version, which uses those files:
    ```bash
    python chapter_09/01_evaluate_profiles.py   # 4 requests, ~14 min on a CPU
    ```
    TODO 24 renders a Prompt Flow chat template into messages, TODO 25 asks a
    variant, TODO 26 is the judge (JSON with scores 1–5), TODO 27 runs the batch
    and prints the comparison. `--all` runs all 10 requests.
+3. **A second judge** (TODO 45, `--persona`): the book's other judge prompt,
+   `judge_persona.jinja2`, is a target-audience persona ("a 20 something woman
+   interested in action and superhero movies…") rating each item 1–10 by how
+   much she'd like it. It never sees the request. Both judges score the same
+   answers, so you see how much a score depends on who judges.
+   ```bash
+   python chapter_09/01_evaluate_profiles.py --persona
+   ```
 
 ## What we found
 ```
@@ -47,6 +57,12 @@ variant_1       4.67     3.75     4.75     4.50     4.42     12
   Podcast") and arguably an R-rated book. It checks answers against the
   request, not against reality.
 - The same model was player and referee.
+- **Two judges, one answer** (`--persona`, one request): the rubric judge's
+  best book (The Golem's Daughter, 4.8/5) was the persona's worst (7/10), and
+  its worst (The Time Traveler's Wife, 2.0) got 8/10. The persona rated
+  9, 8, 7 by **position** in both variants (a known LLM-judge bias), and the
+  rubric judge gave books requested as books a format score of 1–2. Test a
+  judge on cases with known answers before trusting its numbers.
 - The book's rubric asks for scores 1–5 but shows an example with 8 and 10, and
   its parser breaks on small format changes; we ask for JSON with a schema.
 
