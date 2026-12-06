@@ -43,7 +43,7 @@ in the order the lines execute, starting at `main()`. When execution reaches
 a constant or a function defined elsewhere, it's explained at that point. The
 values are from a real run; line numbers refer to `01_planner.py`.
 
-**1. Line 267, the goal.** `goal = " ".join(a for a in sys.argv[1:]) or DEFAULT_GOAL`.
+**1. Line 271, the goal.** `goal = " ".join(a for a in sys.argv[1:]) or DEFAULT_GOAL`.
 `sys.argv[1:]` is everything after the script name, here nothing, so the
 joined text is empty and `or` takes `DEFAULT_GOAL` (lines 50–52): *"Find what
 the book Calculus Made Easy says about the meaning of the letter d in dx, and
@@ -51,23 +51,23 @@ what it says about integration as summing up. Summarize each in two sentences,
 and save both summaries together in a file called calculus_notes.txt."* With
 arguments, your words would be the goal instead.
 
-**2. Line 268** prints `Model: qwen2.5-7b-instruct` and the goal. `MODEL`
+**2. Line 272** prints `Model: qwen2.5-7b-instruct` and the goal. `MODEL`
 (line 46) comes from `OPENAI_MODEL` in `chapter_11/.env`.
 
-**3. Line 269:** `feedback = []` will collect the error messages of failed
+**3. Line 273:** `feedback = []` will collect the error messages of failed
 plans.
 
-**4. Line 270** starts the attempt loop: `for attempt in range(1, 4)`, so
+**4. Line 274** starts the attempt loop: `for attempt in range(1, 4)`, so
 1, 2, 3. Now `attempt = 1`.
 
-**5. Line 271, step into `create_plan(goal, feedback)` (line 174).** Its job:
+**5. Line 275, step into `create_plan(goal, feedback)` (line 178).** Its job:
 one LLM call that turns the goal into a plan.
 
-- **Lines 175–176:** `feedback` is empty, so `notes = ""`. On a later attempt
+- **Lines 179–180:** `feedback` is empty, so `notes = ""`. On a later attempt
   it would read `[FEEDBACK FROM EARLIER PLANS - fix these problems]` followed by
   the errors.
-- **Line 179** builds the system message from **`PLANNER_PROMPT`** (lines
-  132–156), a template with two gaps, `{functions}` and `{feedback}`:
+- **Line 183** builds the system message from **`PLANNER_PROMPT`** (lines
+  136–160), a template with two gaps, `{functions}` and `{feedback}`:
 
   | Lines | Part | What it tells the model |
   |---|---|---|
@@ -78,8 +78,8 @@ one LLM call that turns the goal into a plan.
 
   The template writes `{{s1}}` because `.format()` treats single braces as
   gaps; the model sees `{s1}`. To fill `{functions}`, Python first calls
-  **`describe_functions()`** (line 113), which turns the **`FUNCTIONS`** table
-  (lines 97–110: for each function, the real Python function, a description
+  **`describe_functions()`** (line 117), which turns the **`FUNCTIONS`** table
+  (lines 101–114: for each function, the real Python function, a description
   and its arguments) into text such as:
   ```
   search_calculus_book
@@ -88,9 +88,9 @@ one LLM call that turns the goal into a plan.
     - query: what to look for, in plain words
   ```
   The model only ever sees these descriptions, never the code.
-- **Lines 177–183, LLM request 1.** The system message is the filled
+- **Lines 181–187, LLM request 1.** The system message is the filled
   template; the user message is `[GOAL]` plus the goal; `temperature=0`; and
-  `response_format` with **`PLAN_SCHEMA`** (lines 158–171) forces the reply
+  `response_format` with **`PLAN_SCHEMA`** (lines 162–175) forces the reply
   into JSON: `subtasks`, each with `id`, `function` and `args`, where every
   argument is a text or a list of texts. Qwen returns:
   ```json
@@ -101,7 +101,7 @@ one LLM call that turns the goal into a plan.
     {"id": "s4", "function": "summarize", "args": {"text": "{s2}"}},
     {"id": "s5", "function": "save_file", "args": {"filename": "calculus_notes.txt", "text": ["{s3}", "{s4}"]}}]}
   ```
-- **Line 184** turns the reply into Python data and returns the 5 steps.
+- **Line 188** turns the reply into Python data and returns the 5 steps.
 
   Who provides what in this call:
 
@@ -112,60 +112,60 @@ one LLM call that turns the goal into a plan.
   | which functions exist (requested; checked later by code) | one `summarize` per result, and the order |
   | an example plan | the wiring `{s1}` → s3, `["{s3}", "{s4}"]` → the file |
 
-**6. Line 272** prints `Plan, attempt 1: 5 steps`.
+**6. Line 276** prints `Plan, attempt 1: 5 steps`.
 
-**7. Lines 273–274, step into `execute_plan(plan)` (line 231)**, inside `try`:
-a `ValueError` would continue at line 276. Its job: run the steps in order,
+**7. Lines 277–278, step into `execute_plan(plan)` (line 235)**, inside `try`:
+a `ValueError` would continue at line 280. Its job: run the steps in order,
 with code only, and keep each output. **No LLM decides anything here.**
 
-- **Line 232:** `outputs = {}` will map step id → result.
-- **Line 233:** the loop over the steps. First, s1.
-- **Line 234:** each argument goes through **`resolve()`** (line 199), which
-  replaces `{sN}` references with earlier outputs. **`REF`** (line 196) is the
+- **Line 236:** `outputs = {}` will map step id → result.
+- **Line 237:** the loop over the steps. First, s1.
+- **Line 238:** each argument goes through **`resolve()`** (line 203), which
+  replaces `{sN}` references with earlier outputs. **`REF`** (line 200) is the
   pattern `\{(s\d+)\}`. For `"meaning of the letter d in dx"` there's nothing
   to replace, so it comes back unchanged.
-- **Line 235** prints `s1: search_calculus_book({"query": "meaning of the letter d in dx"})`.
-- **Line 237:** not a `for-each`, so **line 247:** `call(step["function"], args)`.
-- **Step into `call()` (line 221),** the safety check: is the function in
-  `FUNCTIONS` (line 222)? Are all arguments allowed (lines 224–227)? Then
-  line 228 runs the real function; `**args` turns `{"query": "…"}` into
+- **Line 239** prints `s1: search_calculus_book({"query": "meaning of the letter d in dx"})`.
+- **Line 241:** not a `for-each`, so **line 251:** `call(step["function"], args)`.
+- **Step into `call()` (line 225),** the safety check: is the function in
+  `FUNCTIONS` (line 226)? Are all arguments allowed (lines 228–231)? Then
+  line 232 runs the real function; `**args` turns `{"query": "…"}` into
   `search_calculus_book(query="…")`.
-- **Step into `search_calculus_book()` (line 69):** line 70 loads the book's
-  text from the cache and splits it into 395 chunks; line 71 loads their
-  stored embedding vectors; line 72 embeds the query (**request 2**) and
+- **Step into `search_calculus_book()` (line 73):** line 74 loads the book's
+  text from the cache and splits it into 395 chunks; line 75 loads their
+  stored embedding vectors; line 76 embeds the query (**request 2**) and
   returns the 2 most similar chunks (chapter 8's semantic search).
-- **Line 252:** `outputs["s1"]` = the passage that says dx "means 'an element
-  of' or 'a bit of' whatever follows". **Line 253** prints its start after `->`.
+- **Line 256:** `outputs["s1"]` = the passage that says dx "means 'an element
+  of' or 'a bit of' whatever follows". **Line 257** prints its start after `->`.
 - **s2** takes the same path (**request 3**). Its best matches are the "Euston
   Station" analogy, not the book's "∫ means the sum of", a retrieval miss.
-- **s3:** line 234 calls `resolve("{s1}", outputs)`. Line 203 checks that s1
-  has run; since the whole argument is a reference, lines 205–207 return s1's
-  output itself. Then `call("summarize", …)` → **`summarize()`** (line 75):
+- **s3:** line 238 calls `resolve("{s1}", outputs)`. Line 207 checks that s1
+  has run; since the whole argument is a reference, lines 209–211 return s1's
+  output itself. Then `call("summarize", …)` → **`summarize()`** (line 79):
   one LLM call (**request 4**), "Summarize the text in at most two sentences.
   Use only what the text says." `outputs["s3"]` = a correct summary of the
   dx passage.
 - **s4:** the same with `{s2}` (**request 5**). It correctly summarizes the
   wrong passage.
 - **s5:** `resolve(["{s3}", "{s4}"])` resolves each item of the list (lines
-  200–201), giving both summaries. Then **`save_file()`** (line 84): line 85
+  204–205), giving both summaries. Then **`save_file()`** (line 88): line 89
   keeps only the file name (`Path(...).name`), so a plan can never write
-  outside `chapter_11/output/` (`OUTPUT_DIR`, line 47); line 87 joins the
-  list with **`as_text()`** (lines 65–66) and writes the file; line 88 returns
+  outside `chapter_11/output/` (`OUTPUT_DIR`, line 47); line 91 joins the
+  list with **`as_text()`** (lines 65–70) and writes the file; line 92 returns
   `saved 733 characters to chapter_11/output/calculus_notes.txt`.
-- **Line 254** returns all 5 outputs.
+- **Line 258** returns all 5 outputs.
 
-**8. Line 275:** `break` leaves the attempt loop, so attempts 2 and 3 never
-happen. The `except` (lines 276–278) and the loop's `else` (279–281) are
+**8. Line 279:** `break` leaves the attempt loop, so attempts 2 and 3 never
+happen. The `except` (lines 280–282) and the loop's `else` (279–281) are
 skipped; a `for` loop's `else` runs only if the loop ends without `break`,
 meaning all 3 attempts failed.
 
-**9. Line 283** joins all outputs into one text: `[s1] …`, `[s2] …`, …
+**9. Line 287** joins all outputs into one text: `[s1] …`, `[s2] …`, …
 
-**10. Lines 284–289, request 6:** "Report to the user, in a few sentences,
+**10. Lines 288–293, request 6:** "Report to the user, in a few sentences,
 what was done for their goal, using only these step results." The report
 repeats the Euston Station sentence, because it's in the results.
 
-**11. Line 290** prints `✓ Done.` and the report. `main()` ends.
+**11. Line 294** prints `✓ Done.` and the report. `main()` ends.
 
 In total: **6 LLM requests** (1 plan, 2 query embeddings, 2 summaries, 1
 report). Everything in between (checking, resolving, calling, saving) is plain
@@ -173,11 +173,11 @@ Python.
 
 **When a step fails,** as with the email goal, where the plan calls the
 nonexistent `EmailTo`:
-1. At step 7, `call()` line 222 finds `"EmailTo"` isn't in `FUNCTIONS`, and line
-   223 raises `ValueError("unknown function 'EmailTo'; available: …")`.
-2. `execute_plan()` lines 250–251 turn it into `step s3 (EmailTo) failed: …`.
-3. `main()` line 276 catches it; 277 prints `✗ …`; 278 adds it to `feedback`.
-4. Line 270 starts attempt 2, back at step 5. This time lines 175–176 build the
+1. At step 7, `call()` line 226 finds `"EmailTo"` isn't in `FUNCTIONS`, and line
+   227 raises `ValueError("unknown function 'EmailTo'; available: …")`.
+2. `execute_plan()` lines 254–255 turn it into `step s3 (EmailTo) failed: …`.
+3. `main()` line 280 catches it; 281 prints `✗ …`; 282 adds it to `feedback`.
+4. Line 274 starts attempt 2, back at step 5. This time lines 179–180 build the
    feedback section, so the planner sees what went wrong and writes a plan
    without `EmailTo`.
 

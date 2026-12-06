@@ -63,7 +63,11 @@ DEFAULT_GOAL = ("Find what the book Calculus Made Easy says about the meaning of
 # text where a function needs text.
 # ---------------------------------------------------------------------------
 def as_text(value) -> str:
-    return "\n\n".join(map(str, value)) if isinstance(value, list) else str(value)
+    # Nested lists too: "text": ["{s1}"] with a for-each output in s1 is a list
+    # inside a list, which str() would turn into "['...', '...']".
+    if isinstance(value, list):
+        return "\n\n".join(as_text(item) for item in value)
+    return str(value)
 
 
 def search_calculus_book(query) -> str:
