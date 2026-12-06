@@ -44,10 +44,9 @@ summarizing, saving a file), and replans when a step fails. Linux or Mac:
    ```bash
    ~/.lmstudio/bin/lms get --select https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF
    ```
-2. **Clone this repository** (the URL is under the green **Code** button on
-   GitHub), and install chapter 11's four small packages:
+2. **Clone this repository**, and install chapter 11's four small packages:
    ```bash
-   git clone <this repository's URL>
+   git clone https://github.com/jan-abt/gpt-agents.git
    cd gpt-agents
    python3 -m venv .venv
    source .venv/bin/activate
