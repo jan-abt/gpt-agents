@@ -31,6 +31,54 @@ The exercises are numbered **TODO 1–45** across the repo, each with its task
 description above the solution. In IntelliJ: **View → Tool Windows → TODO**
 (`Alt+6`).
 
+## Quick start: try one example
+
+The fastest way to see an agent at work is chapter 11's planner: it turns a
+goal into a step-by-step plan, carries it out with tools (searching a book,
+summarizing, saving a file), and replans when a step fails. Linux or Mac:
+
+1. **Install** Python 3.12 or newer and [LM Studio](https://lmstudio.ai) (free;
+   start the app once, which sets up its command-line tool). Then download the
+   Qwen 2.5 7B model, **4.7 GB** (choose the `Q4_K_M` file when asked); the
+   embedding model it also needs (84 MB) comes with LM Studio:
+   ```bash
+   ~/.lmstudio/bin/lms get --select https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF
+   ```
+2. **Clone this repository** (the URL is under the green **Code** button on
+   GitHub), and install chapter 11's four small packages:
+   ```bash
+   git clone <this repository's URL>
+   cd gpt-agents
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r chapter_11/requirements.txt
+   ```
+3. **Create `chapter_11/.env`** with these four lines (no real key is needed;
+   everything runs on your machine):
+   ```
+   OPENAI_API_KEY=lm-studio
+   OPENAI_BASE_URL=http://localhost:1234/v1
+   OPENAI_MODEL=qwen2.5-7b-instruct
+   EMBEDDING_MODEL=text-embedding-nomic-embed-text-v1.5
+   ```
+4. **Start LM Studio's server with both models, and run the planner** (about 3
+   minutes on a laptop CPU):
+   ```bash
+   ./start_lmstudio.sh
+   python chapter_11/01_planner.py
+   ```
+   You'll see the plan the model made, each step with its result, and a short
+   report; the notes are saved in `chapter_11/output/calculus_notes.txt`.
+
+To watch it recover from a mistake, give it a goal it can't fully do (there's
+no email function, so the first plan fails and it replans):
+```bash
+python chapter_11/01_planner.py "Find what Calculus Made Easy says about the letter d in dx, summarize it, and email the summary to my friend."
+```
+[chapter_11/README.md](chapter_11/README.md) walks through a whole run step by
+step. `./stop_lmstudio.sh` frees the memory (about 5 GB) afterwards. For all
+the other chapters, read on.
+
 ## Before starting
 
 > **First time?** You need Python with the project's packages, **LM Studio**

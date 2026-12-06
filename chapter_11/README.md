@@ -23,7 +23,7 @@ replan.
 
 ```bash
 python chapter_11/01_planner.py
-python chapter_11/01_planner.py "Find what Calculus Made Easy says about the letter d in dx, summarize it, and email the summary to my friend Alex."
+python chapter_11/01_planner.py "Find what Calculus Made Easy says about the letter d in dx, summarize it, and email the summary to my friend."
 ```
 ```
 goal  ──▶ PLANNER  (one LLM call → JSON plan)          TODO 34
@@ -202,6 +202,14 @@ experiments (`assistants_api*.py`, `gradio_*.py`, `streamlit_*assistants*.py`,
 removed. They remain in the git history.
 
 ## Setup notes
-`chapter_11/.env` (gitignored) needs the chat model and `EMBEDDING_MODEL`, as in
-`chapter_08/.env`; load both models in LM Studio. Packages: `openai`,
-`python-dotenv`, `numpy`, `pypdf` (the DIY GPTs modules it reuses).
+Packages: `pip install -r chapter_11/requirements.txt` (`openai`,
+`python-dotenv`, `numpy`, `pypdf`; the DIY GPTs modules it reuses need the
+last two). `chapter_11/.env` (gitignored) holds these four lines; no real key
+is needed with LM Studio:
+```
+OPENAI_API_KEY=lm-studio
+OPENAI_BASE_URL=http://localhost:1234/v1
+OPENAI_MODEL=qwen2.5-7b-instruct
+EMBEDDING_MODEL=text-embedding-nomic-embed-text-v1.5
+```
+`./start_lmstudio.sh` loads both models.
